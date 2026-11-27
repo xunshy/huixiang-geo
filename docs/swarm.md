@@ -52,7 +52,7 @@ todo ──claim──▶ in_progress ──done──▶ review ──approve�
 1. 只写自己任务卡 `scope` 里的目录（`claim` 时会打印出来）。
 2. 需要修改接口约定时：先 `msg` 通知对方，再在 `docs/changes.md` 记录。
 3. 两个会话需要改同一个文件时，后来者先 `release` 或等待，不要覆盖对方的修改。
-4. 目前机器上**没有安装 git**，无法用分支隔离，所以第 1、3 条必须严格遵守。安装 git 后改为一张任务卡一个分支或 worktree。
+4. 版本控制（2026-11-26 起）：仓库已用 git 管理，主分支 `main`。每张任务卡开一个分支 `task/<编号>-<简述>`，多个会话并行写代码时用 `git worktree add ../geo-<编号> task/<编号>-<简述>` 各自隔离；完成并通过 Claude 评审后再合并回 `main`。git 是 MinGit 便携版，装在用户目录，已加入用户 PATH，新开的终端即可直接使用 `git`。
 
 ## 在各工具中启动
 - **Codex**：在 `H:\geo` 打开会话。Codex 会自动读取 `AGENTS.md`。开场提示词：
