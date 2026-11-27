@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>回响 GEO · 品牌 AI 可见度定制服务</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F6F7F4; --ink:#16213A; --slate:#5A6377; --rule:#D7DBE2;
+  --marker:#FFE45C; --cite:#0E7A6B; --absent:#C2410C; --card:#FFFFFF;
+  --serif:"Noto Serif SC","Songti SC","SimSun",serif;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.75 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--cite)}
+:focus-visible{outline:2px solid var(--cite);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:20px}
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.3;margin:0}
+h1{font-size:clamp(31px,5vw,49px);letter-spacing:-.01em}
+h2{font-size:clamp(25px,3.4vw,31px)}
+h3{font-size:20px}
+p{margin:0}
+.lead{color:var(--slate);max-width:36em}
+.num{font-variant-numeric:tabular-nums}
+mark,.mk{background:linear-gradient(transparent 18%,var(--marker) 18%,var(--marker) 88%,transparent 88%);color:inherit;padding:0 .12em}
+.ct{border-bottom:2px solid var(--cite)}
+sup.c{color:var(--cite);font-size:11px;font-weight:700;margin-left:1px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;font:500 15px/1 var(--sans);padding:13px 20px;border-radius:8px;border:1px solid var(--cite);background:var(--cite);color:#fff;cursor:pointer;text-decoration:none}
+.btn:hover{background:#0b665a}
+.btn.ghost{background:transparent;color:var(--cite)}
+.btn.ghost:hover{background:#0e7a6b12}
+
+/* header */
+header{position:sticky;top:0;z-index:10;background:rgba(246,247,244,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.nav{display:flex;align-items:center;gap:28px;height:60px}
+.logo{font:700 19px var(--serif);display:flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none}
+.logo i{width:18px;height:18px;border-radius:50%;background:var(--marker);box-shadow:inset 0 0 0 4px var(--ink)}
+.nav nav{display:flex;gap:22px;margin-left:auto}
+.nav nav a{color:var(--slate);text-decoration:none;font-size:15px}
+.nav nav a:hover{color:var(--ink)}
+.nav .btn{padding:9px 14px;font-size:14px}
+@media(max-width:760px){.nav nav{display:none}.nav .btn{margin-left:auto}}
+
+section{padding-block:88px;border-bottom:1px solid var(--rule)}
+.sec-head{display:grid;gap:12px;margin-bottom:40px;max-width:40em}
+
+/* hero */
+.hero{padding-block:72px 96px}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center}
+.hero .copy{display:grid;gap:22px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero .proof{font-size:14px;color:var(--slate)}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}}
+
+.chat{background:var(--card);border:1px solid var(--rule);border-radius:14px;box-shadow:0 1px 0 var(--rule),0 24px 48px -28px rgba(22,33,58,.35);overflow:hidden}
+.chat-top{display:flex;gap:8px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--rule);font-size:13px;color:var(--slate)}
+.chat-top .pf{display:flex;gap:6px;margin-left:auto}
+.chat-top .pf span{padding:2px 9px;border-radius:999px;border:1px solid var(--rule)}
+.chat-top .pf span.on{border-color:var(--ink);color:var(--ink)}
+.q{padding:18px 20px 6px;display:flex;gap:12px}
+.q .who{flex:none;width:28px;height:28px;border-radius:50%;background:#E6E9EE;display:grid;place-items:center;font-size:13px;color:var(--slate)}
+.q p{font-weight:500}
+.a{padding:10px 20px 20px 60px;font-size:15px;min-height:250px}
+.a ol{margin:8px 0;padding-left:1.2em}
+.a li{margin:4px 0}
+.gap{display:inline-block;min-width:7em;border:1.5px dashed var(--absent);border-radius:6px;padding:0 8px;color:var(--absent);font-size:13px}
+.verdict{display:flex;gap:16px;flex-wrap:wrap;border-top:1px solid var(--rule);padding:12px 20px;font-size:13px;color:var(--slate);background:#FAFBF9}
+.verdict b{color:var(--ink)}
+.verdict .bad{color:var(--absent)}
+.reveal{opacity:0;transition:opacity .4s}
+.reveal.show{opacity:1}
+.hl{background-size:0 100%;background-repeat:no-repeat;background-image:linear-gradient(transparent 18%,var(--marker) 18%,var(--marker) 88%,transparent 88%);transition:background-size .6s ease}
+.hl.show{background-size:100% 100%}
+
+/* form */
+.detect{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+@media(max-width:900px){.detect{grid-template-columns:1fr}}
+form{display:grid;gap:16px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:520px){.row2{grid-template-columns:1fr}}
+label{display:grid;gap:6px;font-size:14px;font-weight:500}
+label small{color:var(--slate);font-weight:400}
+input[type=text],input[type=url],select{font:15px var(--sans);color:var(--ink);padding:11px 12px;border:1px solid var(--rule);border-radius:8px;background:var(--card);width:100%}
+input:focus,select:focus{outline:2px solid var(--cite);outline-offset:-1px;border-color:transparent}
+fieldset{border:1px solid var(--rule);border-radius:8px;padding:12px 14px;margin:0}
+legend{font-size:14px;font-weight:500;padding:0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{display:inline-flex;align-items:center;gap:6px;font-weight:400;font-size:14px;border:1px solid var(--rule);border-radius:999px;padding:5px 12px;background:var(--card);cursor:pointer}
+.chips input{accent-color:var(--cite)}
+.est{font-size:13px;color:var(--slate)}
+.qs{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:20px 22px}
+.qs h3{margin-bottom:4px}
+.qs .hint{font-size:13px;color:var(--slate);margin-bottom:14px}
+.stage{border-top:1px solid var(--rule);padding:12px 0}
+.stage:first-of-type{border-top:0}
+.stage h4{margin:0 0 6px;font-size:14px;display:flex;justify-content:space-between}
+.stage h4 span{color:var(--slate);font-weight:400}
+.stage ul{margin:0;padding-left:1.1em;font-size:14.5px}
+.stage li{margin:3px 0}
+.tag-b{font-size:12px;border:1px solid var(--rule);border-radius:999px;padding:0 7px;color:var(--slate);margin-left:6px}
+
+/* report */
+.sample{display:inline-block;font-size:12px;color:var(--absent);border:1px solid currentColor;border-radius:999px;padding:1px 9px;vertical-align:middle;margin-left:10px;font-family:var(--sans);font-weight:500}
+.kpis{display:grid;grid-template-columns:1.2fr repeat(4,1fr);border:1px solid var(--rule);border-radius:14px;background:var(--card);overflow:hidden}
+.kpi{padding:20px 22px;border-left:1px solid var(--rule)}
+.kpi:first-child{border-left:0;background:var(--ink);color:#fff}
+.kpi .v{font:700 31px/1.2 var(--sans);font-variant-numeric:tabular-nums}
+.kpi:first-child .v{font-size:49px;font-family:var(--serif)}
+.kpi .l{font-size:13px;color:var(--slate)}
+.kpi:first-child .l{color:#B7C0D3}
+.kpi .d{font-size:12px;color:var(--slate);margin-top:4px}
+@media(max-width:900px){.kpis{grid-template-columns:1fr 1fr}.kpi:first-child{grid-column:1/-1}.kpi{border-left:0;border-top:1px solid var(--rule)}.kpi:nth-child(odd):not(:first-child){border-left:1px solid var(--rule)}}
+
+.grid2{display:grid;grid-template-columns:1.4fr 1fr;gap:24px;margin-top:24px}
+@media(max-width:900px){.grid2{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:20px 22px}
+.panel h3{font-size:17px;margin-bottom:4px}
+.panel .hint{font-size:13px;color:var(--slate);margin-bottom:14px}
+.scroll{overflow-x:auto}
+table.mx{border-collapse:separate;border-spacing:3px;width:100%;min-width:460px;font-size:13px}
+.mx th{font-weight:500;color:var(--slate);text-align:left;padding:4px 6px}
+.mx td{text-align:center;padding:10px 4px;border-radius:6px;font-variant-numeric:tabular-nums;font-weight:500}
+.legend{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--slate);margin-top:10px}
+.legend i{width:22px;height:10px;border-radius:3px;display:inline-block}
+
+.bars{display:grid;gap:10px;font-size:14px}
+.bar{display:grid;grid-template-columns:minmax(0,9.5em) 1fr 3em;gap:10px;align-items:center}
+.bar .t{height:10px;background:#EEF0F3;border-radius:999px;overflow:hidden}
+.bar .t i{display:block;height:100%;background:var(--cite);border-radius:999px}
+.bar.own .t i{background:var(--marker);box-shadow:inset 0 0 0 1px #d9bd2a}
+.bar span:last-child{text-align:right;color:var(--slate);font-variant-numeric:tabular-nums}
+
+.answers{margin-top:24px}
+.ans{border-top:1px solid var(--rule)}
+.ans summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:12px;padding:14px 4px;align-items:center}
+.ans summary::-webkit-details-marker{display:none}
+.ans summary .st{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.pill{font-size:12px;border-radius:999px;padding:1px 9px;border:1px solid var(--rule);white-space:nowrap}
+.pill.y{background:var(--marker);border-color:#e6cb3a}
+.pill.n{color:var(--absent);border-color:#f0c7b3}
+.pill.c{color:var(--cite);border-color:#a9d6cf}
+.ans .body{padding:0 4px 18px;font-size:14.5px;color:#2b3550;display:grid;gap:8px;max-width:44em}
+.ans .src{font-size:12.5px;color:var(--slate)}
+
+/* plan */
+.gaps{display:grid;gap:0;border:1px solid var(--rule);border-radius:14px;background:var(--card);overflow:hidden}
+.gaprow{display:grid;grid-template-columns:5.5em 1fr auto;gap:16px;padding:14px 20px;border-top:1px solid var(--rule);align-items:center;font-size:15px}
+.gaprow:first-child{border-top:0}
+.pri{font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px;text-align:center}
+.p1{background:var(--ink);color:#fff}.p2{background:#E2E6EE}.p3{border:1px solid var(--rule);color:var(--slate)}
+.gaprow small{color:var(--slate);font-size:13px}
+@media(max-width:640px){.gaprow{grid-template-columns:1fr}.gaprow small{order:3}}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:24px}
+@media(max-width:900px){.cols3{grid-template-columns:1fr}}
+.cols3 .panel ul{margin:8px 0 0;padding-left:1.1em;font-size:14.5px}
+.cols3 .panel li{margin:6px 0}
+.why{display:block;font-size:12.5px;color:var(--slate)}
+.retest{margin-top:24px;display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--rule);border-radius:14px;background:var(--card)}
+.retest div{padding:18px 22px;border-left:1px solid var(--rule)}
+.retest div:first-child{border-left:0}
+.retest .from{color:var(--slate);text-decoration:line-through;font-size:14px}
+.retest .to{font:700 25px var(--sans);font-variant-numeric:tabular-nums}
+.retest .l{font-size:13px;color:var(--slate)}
+@media(max-width:640px){.retest{grid-template-columns:1fr}.retest div{border-left:0;border-top:1px solid var(--rule)}.retest div:first-child{border-top:0}}
+
+/* service */
+.steps{list-style:none;margin:0 0 48px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:s}
+.steps li{counter-increment:s;padding:0 20px 0 0;border-top:2px solid var(--ink);padding-top:16px}
+.steps li::before{content:counter(s);font:700 25px var(--serif);display:block;margin-bottom:6px}
+.steps li b{display:block;margin-bottom:4px}
+.steps li p{font-size:14px;color:var(--slate)}
+@media(max-width:760px){.steps{grid-template-columns:1fr 1fr;row-gap:28px}}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+@media(max-width:900px){.plans{grid-template-columns:1fr}}
+.plan{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:24px;display:grid;gap:14px;align-content:start}
+.plan.feat{border:2px solid var(--ink)}
+.plan .price{font:700 25px var(--sans)}
+.plan .price small{font-size:14px;color:var(--slate);font-weight:400}
+.plan ul{margin:0;padding-left:1.1em;font-size:14.5px}
+.plan li{margin:5px 0}
+.plan .btn{justify-content:center}
+
+footer{padding-block:40px;font-size:13px;color:var(--slate)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.reveal,.hl{transition:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#"><i aria-hidden="true"></i>回响 GEO</a>
+    <nav aria-label="主导航">
+      <a href="#detect">检测</a><a href="#report">报告</a><a href="#plan">方案</a><a href="#service">服务</a>
+    </nav>
+    <a class="btn" href="#detect">免费检测品牌</a>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div class="copy">
+      <h1>用户在问 AI，<br>AI 有没有提到你？</h1>
+      <p class="lead">我们站在你的用户的角度，向 ChatGPT、DeepSeek、豆包、Kimi 等平台提出真实问题，逐条核对 AI 有没有提到你、有没有引用你的官网，再为你定制一套提高提及率和引用率的方案。</p>
+      <div class="ctas">
+        <a class="btn" href="#detect">免费检测我的品牌</a>
+        <a class="btn ghost" href="#report">看一份示例报告</a>
+      </div>
+      <p class="proof">每个结论都附 AI 原始回答和引用链接，可以逐条核对。</p>
+    </div>
+
+    <figure class="chat" aria-label="AI 回答批注示例" style="margin:0">
+      <div class="chat-top">
+        <span>检测记录 · 第 3 次采样</span>
+        <div class="pf"><span class="on">DeepSeek</span><span>豆包</span><span>Kimi</span></div>
+      </div>
+      <div class="q"><span class="who" aria-hidden="true">用户</span><p>租的房子水垢特别多，想装个净水器，有什么牌子推荐？</p></div>
+      <div class="a" id="answer" aria-live="polite">
+        <p id="a-intro"></p>
+        <ol id="a-list"></ol>
+        <p id="a-tail" class="reveal"></p>
+      </div>
+      <div class="verdict reveal" id="verdict">
+        <span>竞品提及 <b class="num">3</b></span>
+        <span>引用来源 <b>知乎、什么值得买</b></span>
+        <span class="bad">你的品牌：未被提及</span>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- DETECT -->
+<section id="detect">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>告诉我们你的品牌，我们替你的用户去问 AI</h2>
+      <p class="lead">问题来自遇到问题的真实用户，而不是老板或员工。大部分问题不带品牌名，看 AI 会不会主动推荐你。</p>
+    </div>
+    <div class="detect">
+      <form id="f" novalidate>
+        <label>官网<input type="url" id="site" placeholder="https://www.example.com" value="https://www.qingquan-water.com"></label>
+        <div class="row2">
+          <label>行业<input type="text" id="ind" value="家用净水器"></label>
+          <label>产品 / 服务<input type="text" id="prod" value="厨下反渗透净水器"></label>
+        </div>
+        <label>品牌别名 <small>中英文名、简称、产品名，用于识别提及</small><input type="text" id="alias" value="清泉, QingQuan, 清泉 RO600"></label>
+        <label>竞品 <small>用逗号分隔，3–5 个</small><input type="text" id="comp" value="沁源, 碧水, 汇净"></label>
+        <fieldset>
+          <legend>检测平台</legend>
+          <div class="chips" id="pfs">
+            <label><input type="checkbox" checked value="ChatGPT">ChatGPT</label>
+            <label><input type="checkbox" checked value="Perplexity">Perplexity</label>
+            <label><input type="checkbox" checked value="DeepSeek">DeepSeek</label>
+            <label><input type="checkbox" checked value="豆包">豆包</label>
+            <label><input type="checkbox" value="Kimi">Kimi</label>
+            <label><input type="checkbox" value="通义千问">通义千问</label>
+            <label><input type="checkbox" value="Gemini">Gemini</label>
+            <label><input type="checkbox" value="Claude">Claude</label>
+          </div>
+        </fieldset>
+        <p class="est" id="est"></p>
+        <div><button class="btn" type="submit">生成用户问题</button></div>
+      </form>
+
+      <div class="qs" aria-live="polite">
+        <h3>用户会这样问</h3>
+        <p class="hint" id="qs-hint">按用户的决策阶段分组，可以增删后再开始检测。</p>
+        <div id="stages"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REPORT -->
+<section id="report">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>可见度报告 <span class="sample">示例数据</span></h2>
+      <p class="lead">24 个问题 × 4 个平台 × 每题 3 次采样，共 288 条 AI 回答。</p>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi"><div class="l">GEO 综合分</div><div class="v">38</div><div class="d" style="color:#B7C0D3">行业前三平均 61</div></div>
+      <div class="kpi"><div class="l">提及率</div><div class="v">21%</div><div class="d">288 条中 60 条提到</div></div>
+      <div class="kpi"><div class="l">首位提及率</div><div class="v">6%</div><div class="d">平均排第 3.4 位</div></div>
+      <div class="kpi"><div class="l">官网引用率</div><div class="v">4%</div><div class="d">仅 Perplexity 引用</div></div>
+      <div class="kpi"><div class="l">声量占比</div><div class="v">14%</div><div class="d">沁源 39% · 碧水 28%</div></div>
+    </div>
+
+    <div class="grid2">
+      <div class="panel">
+        <h3>哪个平台、哪个阶段在漏掉你</h3>
+        <p class="hint">格子里是提及率。用户越接近"选品牌"，你越容易消失。</p>
+        <div class="scroll"><table class="mx" id="mx"></table></div>
+        <div class="legend">0%<i style="background:#F1F2F4"></i><i style="background:#FFF4B0"></i><i style="background:#FFE45C"></i><i style="background:#F2C800"></i>60%+</div>
+      </div>
+      <div class="panel">
+        <h3>AI 从哪里获取答案</h3>
+        <p class="hint">回答中被引用最多的域名，这里决定站外内容该铺在哪。</p>
+        <div class="bars" id="bars"></div>
+      </div>
+    </div>
+
+    <div class="panel answers">
+      <h3>逐条回答</h3>
+      <p class="hint">展开可查看 AI 原文，<mark>标黄</mark>为品牌提及，<span class="ct">下划线</span>为引用。</p>
+      <details class="ans" open>
+        <summary><span>反渗透和超滤净水器哪个更适合北方水质？</span><span class="st"><span class="pill">DeepSeek</span><span class="pill y">已提及 · 第 2 位</span></span></summary>
+        <div class="body">
+          <p>北方水质硬度普遍偏高，更推荐反渗透（RO）方案……常见选择包括<span class="mk">沁源</span> S7、<mark>清泉 RO600</mark>（主打大通量、废水比 3:1）以及<span class="mk">碧水</span> X3……</p>
+          <p class="src">引用：<span class="ct">zhihu.com</span><sup class="c">1</sup> <span class="ct">smzdm.com</span><sup class="c">2</sup> · 情感：中性偏正面 · 准确度：<span style="color:var(--absent)">废水比有误（官网为 2:1）</span></p>
+        </div>
+      </details>
+      <details class="ans">
+        <summary><span>租房适合装什么净水器，不用打孔的？</span><span class="st"><span class="pill">豆包</span><span class="pill n">未提及</span></span></summary>
+        <div class="body"><p>租房场景推荐台式免安装净水器……如<span class="mk">汇净</span> T1、<span class="mk">沁源</span> Mini……</p><p class="src">引用：xiaohongshu.com · 你的品牌缺席原因推测：官网没有"租房 / 免安装"相关内容</p></div>
+      </details>
+      <details class="ans">
+        <summary><span>清泉净水器滤芯多久换一次？</span><span class="st"><span class="pill">Perplexity</span><span class="pill y">已提及</span><span class="pill c">引用官网</span></span></summary>
+        <div class="body"><p><mark>清泉</mark>官方建议 PP 棉 6 个月、RO 膜 24 个月更换……<span class="ct">qingquan-water.com/faq</span><sup class="c">1</sup></p><p class="src">品牌词问题 · 准确度：正确 · 说明 FAQ 页面结构有效，可以推广到更多页面</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- PLAN -->
+<section id="plan">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>为清泉定制的优化方案 <span class="sample">示例数据</span></h2>
+      <p class="lead">每条建议都来自上面的检测数据：竞品被提到而你缺席的问题，就是要优先补的内容缺口。</p>
+    </div>
+
+    <div class="gaps">
+      <div class="gaprow"><span class="pri p1">优先</span><span>"租房 / 免打孔"场景完全缺席，竞品在 4 个平台都被推荐</span><small>影响 6 个问题</small></div>
+      <div class="gaprow"><span class="pri p1">优先</span><span>"选品牌"阶段的推荐类问题提及率只有 8%，竞品沁源为 52%</span><small>影响 7 个问题</small></div>
+      <div class="gaprow"><span class="pri p2">其次</span><span>DeepSeek 把废水比说成 3:1，与官网参数不符</span><small>准确度问题</small></div>
+      <div class="gaprow"><span class="pri p3">观察</span><span>ChatGPT 从未引用官网，robots.txt 屏蔽了 GPTBot</span><small>技术问题</small></div>
+    </div>
+
+    <div class="cols3">
+      <div class="panel">
+        <h3>站内</h3>
+        <ul>
+          <li>新增"租房净水方案"问答页<span class="why">补"租房 / 免打孔"场景的缺口</span></li>
+          <li>产品页先给结论：适用水质、通量、废水比<span class="why">AI 更容易引用结构清楚的段落</span></li>
+          <li>为 FAQ 页面补充 FAQ Schema 结构化数据<span class="why">FAQ 页是目前唯一被引用的页面</span></li>
+          <li>robots.txt 放行 GPTBot、PerplexityBot</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>站外</h3>
+        <ul>
+          <li>知乎：回答"北方水垢 / 净水器怎么选"高赞问题<span class="why">占 AI 引用来源的 31%</span></li>
+          <li>什么值得买：真实使用评测 3 篇<span class="why">占引用来源的 18%</span></li>
+          <li>小红书：租房场景种草笔记<span class="why">豆包在租房问题中最常引用</span></li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>纠错</h3>
+        <ul>
+          <li>在官网参数页和百科词条统一写明废水比 2:1</li>
+          <li>发布带检测报告的参数说明，作为权威信息来源</li>
+          <li>两周后对品牌词问题复测，确认 AI 已更正</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="retest">
+      <div><div class="l">提及率（复测目标）</div><span class="from num">21%</span> <span class="to">35%</span></div>
+      <div><div class="l">官网引用率</div><span class="from num">4%</span> <span class="to">12%</span></div>
+      <div><div class="l">声量占比</div><span class="from num">14%</span> <span class="to">22%</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICE -->
+<section id="service">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>我们怎么和你一起做</h2>
+      <p class="lead">先检测，再定制，执行完一定复测。效果以数据说话。</p>
+    </div>
+    <ol class="steps">
+      <li><b>检测</b><p>按你的用户画像生成问题，跑遍主流 AI 平台</p></li>
+      <li><b>方案</b><p>逐条分析缺口，给出站内、站外、纠错三类方案</p></li>
+      <li><b>执行</b><p>我们和你的团队一起改内容、铺渠道</p></li>
+      <li><b>复测</b><p>同一套问题再跑一遍，对比前后数据</p></li>
+    </ol>
+    <div class="plans">
+      <div class="plan">
+        <h3>诊断报告</h3>
+        <div class="price">免费 <small>首次</small></div>
+        <ul><li>20 个用户问题 × 3 个平台</li><li>提及率、引用率、竞品对比</li><li>Top 3 内容缺口</li></ul>
+        <a class="btn ghost" href="#detect">免费检测</a>
+      </div>
+      <div class="plan feat">
+        <h3>季度定制优化</h3>
+        <div class="price">按品牌报价</div>
+        <ul><li>60+ 问题 × 8 个平台，每月检测</li><li>完整定制方案 + 内容执行</li><li>每季度复测对比报告</li></ul>
+        <a class="btn" href="#detect">预约定制方案</a>
+      </div>
+      <div class="plan">
+        <h3>年度托管</h3>
+        <div class="price">按品牌报价</div>
+        <ul><li>每周监测与异动提醒</li><li>新品上市 GEO 预埋</li><li>专属顾问</li></ul>
+        <a class="btn ghost" href="#detect">联系顾问</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>回响 GEO · 原型 v0.1</span><span>页面中的报告与方案均为示例数据</span></div></footer>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---- Hero: AI answer types in, then gets annotated ---- */
+  const intro = '水垢多说明水质硬度偏高，租房场景建议选择免打孔或台式净水器，以下几款口碑较好：';
+  const items = [
+    ['沁源', ' Mini 台式净水器：免安装，即插即用'],
+    ['汇净', ' T1：体积小，适合小户型'],
+    ['碧水', ' X3：除垢效果好，滤芯价格适中'],
+  ];
+  const tail = '选购时重点关注滤芯更换成本和废水比。';
+  const $intro = document.getElementById('a-intro'), $list = document.getElementById('a-list');
+  const $tail = document.getElementById('a-tail'), $verdict = document.getElementById('verdict');
+
+  function finalState(){
+    $intro.textContent = intro;
+    $list.innerHTML = items.map(([b,t]) => `<li><span class="hl show">${b}</span>${t}</li>`).join('') +
+      '<li><span class="gap">你的品牌应在这里</span></li>';
+    $tail.textContent = tail; $tail.classList.add('show'); $verdict.classList.add('show');
+  }
+  async function type(el, text, speed){ for (const ch of text){ el.textContent += ch; await new Promise(r=>setTimeout(r,speed)); } }
+  async function play(){
+    await type($intro, intro, 28);
+    for (const [b,t] of items){
+      const li = document.createElement('li'); const s = document.createElement('span'); s.className='hl'; s.textContent=b;
+      li.append(s); const rest = document.createTextNode(''); li.append(rest); $list.append(li);
+      for (const ch of t){ rest.textContent += ch; await new Promise(r=>setTimeout(r,22)); }
+    }
+    $tail.textContent = tail; $tail.classList.add('show');
+    await new Promise(r=>setTimeout(r,400));
+    [...$list.querySelectorAll('.hl')].forEach((s,i)=>setTimeout(()=>s.classList.add('show'), i*350));
+    await new Promise(r=>setTimeout(r,1300));
+    const g = document.createElement('li'); g.innerHTML='<span class="gap reveal">你的品牌应在这里</span>'; $list.append(g);
+    requestAnimationFrame(()=>g.firstChild.classList.add('show'));
+    $verdict.classList.add('show');
+  }
+  reduce ? finalState() : play();
+
+  /* ---- Detect form: generate user-perspective questions ---- */
+  const $f = document.getElementById('f'), $stages = document.getElementById('stages'), $est = document.getElementById('est');
+  const val = id => document.getElementById(id).value.trim();
+  const pfs = () => [...document.querySelectorAll('#pfs input:checked')].map(i=>i.value);
+
+  function questions(){
+    const ind = val('ind') || '这个行业', prod = val('prod') || ind;
+    const brand = (val('alias').split(/[,，]/)[0] || '').trim() || '你的品牌';
+    const comp = (val('comp').split(/[,，]/)[0] || '').trim();
+    return [
+      ['发现问题', [`家里用水总觉得有异味，是不是该装${ind}了？`, `租的房子能不能装${ind}，房东不让打孔怎么办？`]],
+      ['找方案',   [`${prod}和其他类型比，到底有什么区别？`, `预算两千左右，有什么办法改善饮用水？`]],
+      ['比较',     [`${prod}哪种技术更适合北方水质？`, comp ? `${comp}的${ind}值得买吗，有没有更好的选择？` : `${ind}买哪个档位最划算？`]],
+      ['选品牌',   [`2026 年${ind}推荐哪个牌子？`, `小户型适合买什么${ind}，求推荐`]],
+      ['品牌认知', [`${brand}的${prod}怎么样，有什么缺点？`, `${brand}滤芯多久换一次，贵不贵？`], true],
+    ];
+  }
+  function render(){
+    const qs = questions();
+    $stages.innerHTML = qs.map(([name, list, branded]) => `
+      <div class="stage"><h4>${name}<span>${branded ? '含品牌词' : '不含品牌词'}</span></h4>
+      <ul>${list.map(q=>`<li>${q.replace(/</g,'&lt;')}</li>`).join('')}</ul></div>`).join('');
+    const n = qs.reduce((a,[,l])=>a+l.length,0), p = pfs().length;
+    $est.textContent = `预览 ${n} 题；正式检测建议 24 题 × ${p} 个平台 × 3 次采样 = ${24*p*3} 次调用。`;
+  }
+  $f.addEventListener('submit', e => { e.preventDefault(); render(); document.getElementById('qs-hint').textContent = '已根据你的品牌信息生成，正式检测会扩展到每个阶段 4–6 题。'; });
+  $f.addEventListener('input', () => { const p=pfs().length; $est.textContent = `正式检测建议 24 题 × ${p} 个平台 × 3 次采样 = ${24*p*3} 次调用。`; });
+  render();
+
+  /* ---- Report: matrix + bars ---- */
+  const stages = ['发现问题','找方案','比较','选品牌'];
+  const data = { 'ChatGPT':[22,17,11,0], 'Perplexity':[44,39,28,17], 'DeepSeek':[33,28,22,11], '豆包':[17,11,6,0] };
+  const color = v => v===0 ? '#F1F2F4' : v<15 ? '#FFF4B0' : v<35 ? '#FFE45C' : '#F2C800';
+  document.getElementById('mx').innerHTML =
+    `<thead><tr><th scope="col">平台</th>${stages.map(s=>`<th scope="col">${s}</th>`).join('')}</tr></thead><tbody>` +
+    Object.entries(data).map(([k,row]) => `<tr><th scope="row">${k}</th>${row.map(v=>`<td style="background:${color(v)}" title="${k} · ${v}%">${v}%</td>`).join('')}</tr>`).join('') + '</tbody>';
+  const src = [['zhihu.com',31],['smzdm.com',18],['xiaohongshu.com',14],['baike.baidu.com',9],['jd.com',7],['qingquan-water.com',4,1]];
+  document.getElementById('bars').innerHTML = src.map(([d,v,own]) =>
+    `<div class="bar${own?' own':''}"><span>${d}</span><span class="t"><i style="width:${v/31*100}%"></i></span><span>${v}%</span></div>`).join('');
+})();
+</script>
+</body>
+</html>

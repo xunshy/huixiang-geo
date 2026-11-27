@@ -1,0 +1,334 @@
+{
+  "meta": {
+    "title": "回响 GEO · 品牌 AI 可见度定制服务",
+    "description": "站在用户角度向 ChatGPT、DeepSeek、豆包、Kimi 等平台提问，量化品牌提及率与引用率，输出定制化 GEO 优化方案。"
+  },
+  "header": {
+    "brandName": "回响 GEO",
+    "navLabel": "主导航",
+    "navDetect": "检测",
+    "navReport": "报告",
+    "navPlan": "方案",
+    "navService": "服务",
+    "ctaDesktop": "免费检测品牌",
+    "ctaMobile": "免费检测",
+    "langLabel": "切换语言",
+    "langZh": "中文",
+    "langEn": "English"
+  },
+  "hero": {
+    "titleLine1": "用户在问 AI，",
+    "titleLine2": "AI 有没有提到你？",
+    "lead": "我们站在你的用户的角度，向 ChatGPT、DeepSeek、豆包、Kimi 等平台提出真实问题，逐条核对 AI 有没有提到你、有没有引用你的官网，再为你定制一套提高提及率和引用率的方案。",
+    "ctaPrimary": "免费检测我的品牌",
+    "ctaSecondary": "看一份示例报告",
+    "proof": "每个结论都附 AI 原始回答和引用链接，可以逐条核对。",
+    "chatAriaLabel": "AI 回答批注示例",
+    "chatMeta": "检测记录 · 第 3 次采样",
+    "chatPlatforms": ["DeepSeek", "豆包", "Kimi"],
+    "userBadge": "用户",
+    "userQuestion": "租的房子水垢特别多，想装个净水器，有什么牌子推荐？",
+    "answerIntro": "水垢多说明水质硬度偏高，租房场景建议选择免打孔或台式净水器，以下几款口碑较好：",
+    "answerItems": [
+      { "brand": "沁源", "rest": " Mini 台式净水器：免安装，即插即用" },
+      { "brand": "汇净", "rest": " T1：体积小，适合小户型" },
+      { "brand": "碧水", "rest": " X3：除垢效果好，滤芯价格适中" }
+    ],
+    "answerGap": "你的品牌应在这里",
+    "answerTail": "选购时重点关注滤芯更换成本和废水比。",
+    "verdictCompLabel": "竞品提及",
+    "verdictCompCount": "3",
+    "verdictSourceLabel": "引用来源",
+    "verdictSourceText": "知乎、什么值得买",
+    "verdictBrandText": "你的品牌：未被提及"
+  },
+  "detect": {
+    "heading": "告诉我们你的品牌，我们替你的用户去问 AI",
+    "lead": "问题来自遇到问题的真实用户，而不是老板或员工。大部分问题不带品牌名，看 AI 会不会主动推荐你。",
+    "siteLabel": "官网",
+    "sitePlaceholder": "https://www.example.com",
+    "industryLabel": "行业",
+    "productsLabel": "产品 / 服务",
+    "aliasesLabel": "品牌别名",
+    "aliasesHint": "中英文名、简称、产品名，用于识别提及",
+    "competitorsLabel": "竞品",
+    "competitorsHint": "用逗号分隔，3–5 个",
+    "platformsLegend": "检测平台",
+    "submitBtn": "生成用户问题",
+    "previewHeading": "用户会这样问",
+    "hintInitial": "按用户的决策阶段分组，可以增删后再开始检测。",
+    "hintGenerated": "已根据你的品牌信息生成，正式检测会扩展到每个阶段 4–6 题。",
+    "estPreview": "预览 {previewCount} 题；正式检测建议 24 题 × {platformCount} 个平台 × 3 次采样 = {totalCalls} 次调用。",
+    "estLive": "正式检测建议 24 题 × {platformCount} 个平台 × 3 次采样 = {totalCalls} 次调用。",
+    "nonBrandedTag": "不含品牌词",
+    "brandedTag": "含品牌词",
+    "defaults": {
+      "site": "https://www.qingquan-water.com",
+      "industry": "家用净水器",
+      "products": "厨下反渗透净水器",
+      "aliases": "清泉, QingQuan, 清泉 RO600",
+      "competitors": "沁源, 碧水, 汇净"
+    },
+    "fallback": {
+      "industry": "这个行业",
+      "brand": "你的品牌"
+    },
+    "platforms": [
+      { "id": "ChatGPT", "label": "ChatGPT", "defaultChecked": true },
+      { "id": "Perplexity", "label": "Perplexity", "defaultChecked": true },
+      { "id": "DeepSeek", "label": "DeepSeek", "defaultChecked": true },
+      { "id": "豆包", "label": "豆包", "defaultChecked": true },
+      { "id": "Kimi", "label": "Kimi", "defaultChecked": false },
+      { "id": "通义千问", "label": "通义千问", "defaultChecked": false },
+      { "id": "Gemini", "label": "Gemini", "defaultChecked": false },
+      { "id": "Claude", "label": "Claude", "defaultChecked": false }
+    ],
+    "stages": {
+      "discover": {
+        "name": "发现问题",
+        "q1": "家里用水总觉得有异味，是不是该装{industry}了？",
+        "q2": "租的房子能不能装{industry}，房东不让打孔怎么办？"
+      },
+      "solution": {
+        "name": "找方案",
+        "q1": "{product}和其他类型比，到底有什么区别？",
+        "q2": "预算两千左右，有什么办法改善饮用水？"
+      },
+      "compare": {
+        "name": "比较",
+        "q1": "{product}哪种技术更适合北方水质？",
+        "q2WithComp": "{competitor}的{industry}值得买吗，有没有更好的选择？",
+        "q2NoComp": "{industry}买哪个档位最划算？"
+      },
+      "chooseBrand": {
+        "name": "选品牌",
+        "q1": "2026 年{industry}推荐哪个牌子？",
+        "q2": "小户型适合买什么{industry}，求推荐"
+      },
+      "brandCheck": {
+        "name": "品牌认知",
+        "q1": "{brand}的{product}怎么样，有什么缺点？",
+        "q2": "{brand}滤芯多久换一次，贵不贵？"
+      }
+    }
+  },
+  "report": {
+    "heading": "可见度报告",
+    "sampleBadge": "示例数据",
+    "lead": "24 个问题 × 4 个平台 × 每题 3 次采样，共 288 条 AI 回答。",
+    "kpis": [
+      { "label": "GEO 综合分", "value": "38", "detail": "行业前三平均 61", "primary": true },
+      { "label": "提及率", "value": "21%", "detail": "288 条中 60 条提到", "primary": false },
+      { "label": "首位提及率", "value": "6%", "detail": "平均排第 3.4 位", "primary": false },
+      { "label": "官网引用率", "value": "4%", "detail": "仅 Perplexity 引用", "primary": false },
+      { "label": "声量占比", "value": "14%", "detail": "沁源 39% · 碧水 28%", "primary": false }
+    ],
+    "matrixTitle": "哪个平台、哪个阶段在漏掉你",
+    "matrixHint": "格子里是提及率。用户越接近\"选品牌\"，你越容易消失。",
+    "matrixCaption": "各平台在不同决策阶段的品牌提及率热力矩阵",
+    "matrixPlatformHeader": "平台",
+    "matrixStages": ["发现问题", "找方案", "比较", "选品牌"],
+    "matrixRows": [
+      { "platform": "ChatGPT", "values": [22, 17, 11, 0] },
+      { "platform": "Perplexity", "values": [44, 39, 28, 17] },
+      { "platform": "DeepSeek", "values": [33, 28, 22, 11] },
+      { "platform": "豆包", "values": [17, 11, 6, 0] }
+    ],
+    "legendLow": "0%",
+    "legendHigh": "60%+",
+    "sourcesTitle": "AI 从哪里获取答案",
+    "sourcesHint": "回答中被引用最多的域名，这里决定站外内容该铺在哪。",
+    "sources": [
+      { "domain": "zhihu.com", "share": 31, "own": false },
+      { "domain": "smzdm.com", "share": 18, "own": false },
+      { "domain": "xiaohongshu.com", "share": 14, "own": false },
+      { "domain": "baike.baidu.com", "share": 9, "own": false },
+      { "domain": "jd.com", "share": 7, "own": false },
+      { "domain": "qingquan-water.com", "share": 4, "own": true }
+    ],
+    "answersTitle": "逐条回答",
+    "answersHintPrefix": "展开可查看 AI 原文，",
+    "answersHintMark": "标黄",
+    "answersHintMiddle": "为品牌提及，",
+    "answersHintCite": "下划线",
+    "answersHintSuffix": "为引用。",
+    "answers": [
+      {
+        "id": "ans-1",
+        "defaultOpen": true,
+        "question": "反渗透和超滤净水器哪个更适合北方水质？",
+        "platform": "DeepSeek",
+        "statusText": "已提及 · 第 2 位",
+        "statusTone": "y",
+        "citedOwnText": "",
+        "segments": [
+          { "type": "text", "value": "北方水质硬度普遍偏高，更推荐反渗透（RO）方案……常见选择包括" },
+          { "type": "comp", "value": "沁源" },
+          { "type": "text", "value": " S7、" },
+          { "type": "brand", "value": "清泉 RO600" },
+          { "type": "text", "value": "（主打大通量、废水比 3:1）以及" },
+          { "type": "comp", "value": "碧水" },
+          { "type": "text", "value": " X3……" }
+        ],
+        "metaLabelPrefix": "引用：",
+        "citations": [
+          { "domain": "zhihu.com", "num": "1" },
+          { "domain": "smzdm.com", "num": "2" }
+        ],
+        "metaMiddle": " · 情感：中性偏正面 · 准确度：",
+        "accuracyIssue": "废水比有误（官网为 2:1）",
+        "metaNormal": ""
+      },
+      {
+        "id": "ans-2",
+        "defaultOpen": false,
+        "question": "租房适合装什么净水器，不用打孔的？",
+        "platform": "豆包",
+        "statusText": "未提及",
+        "statusTone": "n",
+        "citedOwnText": "",
+        "segments": [
+          { "type": "text", "value": "租房场景推荐台式免安装净水器……如" },
+          { "type": "comp", "value": "汇净" },
+          { "type": "text", "value": " T1、" },
+          { "type": "comp", "value": "沁源" },
+          { "type": "text", "value": " Mini……" }
+        ],
+        "metaLabelPrefix": "引用：",
+        "citations": [],
+        "metaMiddle": "",
+        "accuracyIssue": "",
+        "metaNormal": "xiaohongshu.com · 你的品牌缺席原因推测：官网没有\"租房 / 免安装\"相关内容"
+      },
+      {
+        "id": "ans-3",
+        "defaultOpen": false,
+        "question": "清泉净水器滤芯多久换一次？",
+        "platform": "Perplexity",
+        "statusText": "已提及",
+        "statusTone": "y",
+        "citedOwnText": "引用官网",
+        "segments": [
+          { "type": "brand", "value": "清泉" },
+          { "type": "text", "value": "官方建议 PP 棉 6 个月、RO 膜 24 个月更换……" },
+          { "type": "cite", "value": "qingquan-water.com/faq", "num": "1" }
+        ],
+        "metaLabelPrefix": "",
+        "citations": [],
+        "metaMiddle": "",
+        "accuracyIssue": "",
+        "metaNormal": "品牌词问题 · 准确度：正确 · 说明 FAQ 页面结构有效，可以推广到更多页面"
+      }
+    ]
+  },
+  "plan": {
+    "heading": "为清泉定制的优化方案",
+    "sampleBadge": "示例数据",
+    "lead": "每条建议都来自上面的检测数据：竞品被提到而你缺席的问题，就是要优先补的内容缺口。",
+    "gaps": [
+      {
+        "priority": "优先",
+        "tier": "p1",
+        "title": "\"租房 / 免打孔\"场景完全缺席，竞品在 4 个平台都被推荐",
+        "impact": "影响 6 个问题"
+      },
+      {
+        "priority": "优先",
+        "tier": "p1",
+        "title": "\"选品牌\"阶段的推荐类问题提及率只有 8%，竞品沁源为 52%",
+        "impact": "影响 7 个问题"
+      },
+      {
+        "priority": "其次",
+        "tier": "p2",
+        "title": "DeepSeek 把废水比说成 3:1，与官网参数不符",
+        "impact": "准确度问题"
+      },
+      {
+        "priority": "观察",
+        "tier": "p3",
+        "title": "ChatGPT 从未引用官网，robots.txt 屏蔽了 GPTBot",
+        "impact": "技术问题"
+      }
+    ],
+    "onsiteTitle": "站内",
+    "onsiteItems": [
+      { "action": "新增\"租房净水方案\"问答页", "reason": "补\"租房 / 免打孔\"场景的缺口" },
+      { "action": "产品页先给结论：适用水质、通量、废水比", "reason": "AI 更容易引用结构清楚的段落" },
+      { "action": "为 FAQ 页面补充 FAQ Schema 结构化数据", "reason": "FAQ 页是目前唯一被引用的页面" },
+      { "action": "robots.txt 放行 GPTBot、PerplexityBot", "reason": "" }
+    ],
+    "offsiteTitle": "站外",
+    "offsiteItems": [
+      { "action": "知乎：回答\"北方水垢 / 净水器怎么选\"高赞问题", "reason": "占 AI 引用来源的 31%" },
+      { "action": "什么值得买：真实使用评测 3 篇", "reason": "占引用来源的 18%" },
+      { "action": "小红书：租房场景种草笔记", "reason": "豆包在租房问题中最常引用" }
+    ],
+    "correctionsTitle": "纠错",
+    "correctionsItems": [
+      "在官网参数页和百科词条统一写明废水比 2:1",
+      "发布带检测报告的参数说明，作为权威信息来源",
+      "两周后对品牌词问题复测，确认 AI 已更正"
+    ],
+    "retestTargets": [
+      { "label": "提及率（复测目标）", "from": "21%", "to": "35%" },
+      { "label": "官网引用率", "from": "4%", "to": "12%" },
+      { "label": "声量占比", "from": "14%", "to": "22%" }
+    ]
+  },
+  "service": {
+    "heading": "我们怎么和你一起做",
+    "lead": "先检测，再定制，执行完一定复测。效果以数据说话。",
+    "steps": [
+      { "title": "检测", "desc": "按你的用户画像生成问题，跑遍主流 AI 平台" },
+      { "title": "方案", "desc": "逐条分析缺口，给出站内、站外、纠错三类方案" },
+      { "title": "执行", "desc": "我们和你的团队一起改内容、铺渠道" },
+      { "title": "复测", "desc": "同一套问题再跑一遍，对比前后数据" }
+    ],
+    "plans": [
+      {
+        "name": "诊断报告",
+        "price": "免费",
+        "priceNote": "首次",
+        "featured": false,
+        "features": ["20 个用户问题 × 3 个平台", "提及率、引用率、竞品对比", "Top 3 内容缺口"],
+        "cta": "免费检测"
+      },
+      {
+        "name": "季度定制优化",
+        "price": "按品牌报价",
+        "priceNote": "",
+        "featured": true,
+        "features": ["60+ 问题 × 8 个平台，每月检测", "完整定制方案 + 内容执行", "每季度复测对比报告"],
+        "cta": "预约定制方案"
+      },
+      {
+        "name": "年度托管",
+        "price": "按品牌报价",
+        "priceNote": "",
+        "featured": false,
+        "features": ["每周监测与异动提醒", "新品上市 GEO 预埋", "专属顾问"],
+        "cta": "联系顾问"
+      }
+    ]
+  },
+  "footer": {
+    "left": "回响 GEO · 原型 v0.1",
+    "right": "页面中的报告与方案均为示例数据"
+  },
+  "apiError": {
+    "badge": "请求失败",
+    "fallbackMessage": "接口暂时不可用，请稍后重试。",
+    "retryBtn": "重新加载",
+    "detectBtn": "前往发起检测",
+    "homeBtn": "返回首页",
+    "guides": {
+      "notFound": "未找到对应的检测记录或项目。请核对地址中的 run 参数，或前往检测页新建任务。",
+      "conflict": "当前检测尚未完成或缺少前置步骤。请等待检测结束后刷新页面，或返回检测流程确认。",
+      "validation": "请求参数不符合要求。请检查输入内容或 URL 参数后重新提交。",
+      "provider": "后端服务或 AI 平台暂时不可用。请稍后点击重试，或检查后端运行状态。",
+      "network": "无法连接到后端接口。请确认后端服务已启动且 NEXT_PUBLIC_API_BASE 地址配置正确。",
+      "generic": "请根据上方提示检查操作步骤，或点击重试。"
+    }
+  }
+}

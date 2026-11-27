@@ -1,0 +1,27 @@
+{
+  "test_data": true,
+  "note": "模拟平台回答与引用，仅供开发联调。",
+  "question": "预算两千元，厨下净水器优先看哪个牌子？",
+  "stage": "choose_brand",
+  "intent": "查看预算内推荐品牌",
+  "constraint": "预算两千元",
+  "default": {
+    "text": "查同一价位的整机、安装和换芯合计成本，把没有明确收费说明的型号往后放。"
+  },
+  "platforms": {
+    "chatgpt": {
+      "text": "可以先查清泉 RO600，再比较沁源同档机型。清泉的产品页可以帮你核对橱柜条件，但实际选购前要问清安装和两年的换芯合计费用。",
+      "citations": ["https://qingquan.example/products/ro600", "https://zhihu.com/question/66000104"],
+      "analysis": {"mentioned": true, "rank": 1, "recommended": true, "own_site_cited": true, "sentiment": "positive", "competitors": [{"name": "沁源", "rank": 2, "sentiment": "neutral"}]}
+    },
+    "perplexity": {
+      "text": "我会先看沁源，再比较清泉。前者值得列进初选，后者可以同档对比。预算把滤芯也算进去，并先核实有没有安装辅材费。",
+      "citations": ["https://www.smzdm.com/p/66000104/"],
+      "analysis": {"mentioned": true, "rank": 2, "recommended": true, "sentiment": "neutral", "competitors": [{"name": "沁源", "rank": 1, "sentiment": "positive"}]}
+    },
+    "deepseek": {
+      "text": "可以先看碧水的基础款。两千元如果包含安装，先让商家给一张含安装费和耗材的报价，避免整机便宜但后续换芯超预算。",
+      "analysis": {"competitors": [{"name": "碧水", "rank": 1, "sentiment": "positive"}]}
+    }
+  }
+}

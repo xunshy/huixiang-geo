@@ -1,0 +1,35 @@
+# --- Secrets: never commit real keys ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# --- Dependencies & build output ---
+node_modules/
+.venv/
+.next/
+out/
+dist/
+build/
+*.egg-info/
+__pycache__/
+.pytest_cache/
+
+# --- Local data ---
+*.db
+*.db-*
+e2e/.tmp/
+e2e/test-results/
+e2e/playwright-report/
+
+# --- Swarm runtime state (sessions, inbox, events change constantly) ---
+.swarm/
+
+# --- Local tool settings ---
+.claude/settings.local.json
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+*.log

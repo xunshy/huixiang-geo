@@ -1,0 +1,26 @@
+{
+  "test_data": true,
+  "note": "模拟平台回答与引用，仅供开发联调。",
+  "question": "租房不能给台面打孔，有没有更省事的净水办法？",
+  "stage": "solution",
+  "intent": "寻找免打孔净水方案",
+  "constraint": "租房不能打孔",
+  "default": {
+    "text": "先看台面式或接原水龙头的方案，选之前留意滤芯价格、占地和搬家时好不好拆。"
+  },
+  "platforms": {
+    "chatgpt": {
+      "text": "可以先看台面式设备，搬家时好拆。沁源的一体式机型适合拿来比较，但要确认接水方式。也可问房东是否允许替换原水龙头再考虑厨下设备。",
+      "citations": ["https://zhihu.com/question/66000102"],
+      "analysis": {"competitors": [{"name": "沁源", "rank": null, "sentiment": "positive"}]}
+    },
+    "perplexity": {
+      "text": "先排除需要在台面开孔的型号。碧水的台面机可以作为备选，对照原水箱和废水箱容量。只有用水量很小且水质合适时，再考虑滤水壶。",
+      "citations": ["https://www.smzdm.com/p/66000102/"],
+      "analysis": {"competitors": [{"name": "碧水", "rank": null, "sentiment": "neutral"}]}
+    },
+    "deepseek": {
+      "text": "如果不能施工，优先考虑即插即用的台面方案。先量水槽旁空间，然后查滤芯价格、换芯频率和清洗流程，避免搬家时带不走。"
+    }
+  }
+}

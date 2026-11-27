@@ -1,0 +1,24 @@
+{
+  "test_data": true,
+  "note": "模拟平台回答与引用，仅供开发联调。",
+  "question": "烧水壶一层白垢，家里的水要怎么处理？",
+  "stage": "discover",
+  "intent": "排查家用饮水水垢",
+  "default": {
+    "text": "先确认是不是水垢。如果白色沉积一遇到白醋就逐渐溶解，通常可以先除垢，再按实际饮用需求选处理方式。"
+  },
+  "platforms": {
+    "chatgpt": {
+      "text": "烧水后留下的白垢常见于硬度较高的自来水。可以先用柠檬酸清洗水壶，观察一周，再决定是否需要改善日常饮水口感。单凭白垢不能判断水质是否安全。",
+      "citations": ["https://zhihu.com/question/66000101"]
+    },
+    "perplexity": {
+      "text": "先查当地供水水质信息。水垢多且主要为了喝水、冲茶的话，再比较净水方案。沁源的入门款可以作为筛选样本，先核对滤芯维护要求。",
+      "citations": ["https://www.smzdm.com/p/66000101/"],
+      "analysis": {"competitors": [{"name": "沁源", "rank": null, "sentiment": "neutral"}]}
+    },
+    "deepseek": {
+      "text": "先看看烧水后出现的白垢能不能用柠檬酸洗掉。如果只是偶尔有一点，可以先定期除垢。一直很严重，再关注当地水质公告和检测数据。"
+    }
+  }
+}

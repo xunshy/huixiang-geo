@@ -1,0 +1,163 @@
+{
+  "nav": {
+    "home": "Home",
+    "detect": "Detect",
+    "report": "Report",
+    "plan": "Plan",
+    "breadcrumbLabel": "Breadcrumb"
+  },
+  "header": {
+    "title": "Brand AI Visibility Audit Report",
+    "sampleBadge": "Sample Data",
+    "sampleBanner": "Displaying \"Sample Data\" (Brand: QingQuan · Home Water Purifier) to demonstrate the B1 diagnostic structure and annotation style.",
+    "sampleBannerApi": "This report is based on mock or demo fixture data rather than live official AI API calls.",
+    "metaLine": "{questions} user questions × {platforms} AI platforms × {samples} samples each = {answers} raw answers · Collected via: {collectedVia}",
+    "runLabel": "Run ID",
+    "exportPdf": "Export PDF Report",
+    "pdfSampleHint": "This is a sample preview; real backend runs export a full branded PDF report.",
+    "gotoPlan": "View Custom Optimization Plan",
+    "gotoDetect": "Run New Detection"
+  },
+  "metrics": {
+    "sectionTitle": "Key Metrics Overview",
+    "geoScore": {
+      "label": "GEO Score",
+      "detail": "Top-3 category avg: {top3}",
+      "detailLive": "Out of 100 · {via}"
+    },
+    "mentionRate": {
+      "label": "Mention Rate",
+      "detail": "{mentioned} of {total} answers"
+    },
+    "top1Rate": {
+      "label": "Top-1 Rate",
+      "detail": "Avg rank #{avgRank}"
+    },
+    "avgRank": {
+      "label": "Average Rank",
+      "detail": "Mean position when mentioned",
+      "noRank": "—"
+    },
+    "citationRate": {
+      "label": "Site Citation Rate",
+      "detail": "Excludes platforms without citations ({platforms})",
+      "detailAllSupported": "All tested platforms support citations"
+    },
+    "sov": {
+      "label": "Share of Voice (SOV)",
+      "detail": "Brand mentions over total brand + competitor mentions"
+    },
+    "sentiment": {
+      "label": "Sentiment Split",
+      "positive": "Positive",
+      "neutral": "Neutral",
+      "negative": "Negative"
+    },
+    "accuracy": {
+      "label": "Fact Accuracy",
+      "detail": "{issues} factual inaccuracies detected"
+    }
+  },
+  "matrix": {
+    "title": "Platform × Decision Stage Heatmap",
+    "hint": "Shows brand mention rate across buying stages. Click a cell to filter answers below.",
+    "caption": "Brand mention rate and site citation rate across AI platforms and decision stages",
+    "platformHeader": "Platform",
+    "overallMentionHeader": "Mention Rate",
+    "citationRateHeader": "Site Citation",
+    "unsupported": "Unsupported",
+    "unsupportedTitle": "This platform's official API does not return structured citation links",
+    "unsupportedNote": "Note: {platforms} do not expose structured citation data, so their citation rate is marked \"Unsupported\" instead of 0%.",
+    "legendLow": "0%",
+    "legendHigh": "60%+",
+    "activeFilterHint": "Filtered by cell: {platform} · {stage}",
+    "clearCellFilter": "Clear cell filter",
+    "noData": "—"
+  },
+  "sov": {
+    "title": "Competitor Share of Voice (SOV)",
+    "hint": "Your brand's share of AI recommendations compared with top competitors across the same questions.",
+    "ownBadge": "Your Brand",
+    "insight": "Top competitor \"{leader}\" holds {leaderShare}% SOV—{ratio}× your current share.",
+    "insightNoOwn": "Top competitor \"{leader}\" holds {leaderShare}% SOV while your brand received no mentions in this run."
+  },
+  "sources": {
+    "title": "AI Citation Sources",
+    "hint": "Top domains cited across supported platforms—showing where offsite authority content matters most.",
+    "ownBadge": "Official Site",
+    "empty": "No external citation domains were returned in this run.",
+    "note": "Calculated across platforms returning citations ({supported}); excludes {unsupported}.",
+    "noteAllSupported": "Calculated across all tested platforms ({supported})."
+  },
+  "answers": {
+    "title": "Answer-by-Answer Audit",
+    "hintPrefix": "Expand to inspect raw AI responses: ",
+    "hintMark": "highlighter yellow",
+    "hintMiddle": " marks your brand mentions, ",
+    "hintComp": "gray tags",
+    "hintCompSuffix": " mark competitors, and ",
+    "hintCite": "teal underline",
+    "hintSuffix": " marks cited sources.",
+    "filters": {
+      "platformLabel": "Platform",
+      "stageLabel": "Decision Stage",
+      "mentionedLabel": "Mention Status",
+      "allPlatforms": "All Platforms",
+      "allStages": "All Stages",
+      "allMentioned": "All Answers",
+      "mentionedYes": "Mentioned Only",
+      "mentionedNo": "Not Mentioned Only",
+      "reset": "Reset Filters",
+      "countSummary": "Showing {count} sample answers",
+      "countSummaryLive": "Showing {count} answers"
+    },
+    "empty": "No answers match the current filters. Try relaxing or resetting your filters.",
+    "questionFallback": "Question #{index}",
+    "status": {
+      "mentioned": "Mentioned",
+      "mentionedWithRank": "Mentioned · #{rank}",
+      "notMentioned": "Not Mentioned",
+      "ownSiteCited": "Site Cited",
+      "sampleBadge": "Sample #{sample}"
+    },
+    "meta": {
+      "citationsLabel": "Citations: ",
+      "citationsUnsupported": "Citations unsupported ({platform} does not return source URLs)",
+      "citationsNone": "No external citations",
+      "sentimentLabel": "Sentiment: ",
+      "sentimentMap": {
+        "positive": "Positive",
+        "neutral": "Neutral",
+        "negative": "Negative"
+      },
+      "competitorsLabel": "Competitors: ",
+      "accuracyLabel": "Accuracy: ",
+      "accuracyOk": "Accurate",
+      "accuracyUnchecked": "Not checked",
+      "competitorsRecommended": "This answer recommended {competitors} without mentioning your brand."
+    }
+  },
+  "states": {
+    "loading": "Loading AI visibility report...",
+    "missingRunTitle": "No Audit Run Selected",
+    "missingRunDesc": "Complete a detection run first, or pass ?run=<run_id> in the URL to inspect an existing report."
+  },
+  "platforms": {
+    "chatgpt": "ChatGPT",
+    "perplexity": "Perplexity",
+    "deepseek": "DeepSeek",
+    "doubao": "Doubao",
+    "kimi": "Kimi",
+    "qwen": "Qwen",
+    "gemini": "Gemini",
+    "claude": "Claude",
+    "yuanbao": "Yuanbao"
+  },
+  "stages": {
+    "discover": "Discover",
+    "solution": "Solution",
+    "compare": "Compare",
+    "choose_brand": "Choose Brand",
+    "brand_check": "Brand Check"
+  }
+}

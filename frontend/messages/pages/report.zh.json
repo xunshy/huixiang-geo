@@ -1,0 +1,163 @@
+{
+  "nav": {
+    "home": "首页",
+    "detect": "检测",
+    "report": "报告",
+    "plan": "方案",
+    "breadcrumbLabel": "页面路径"
+  },
+  "header": {
+    "title": "品牌 AI 可见度诊断报告",
+    "sampleBadge": "示例数据",
+    "sampleBanner": "当前页面展示「示例数据」（品牌：清泉 · 家用净水器），用于直观呈现 B1 诊断报告结构与判读方式。",
+    "sampleBannerApi": "当前检测数据来自模拟或演示采样，非官方实时 API 采集结果。",
+    "metaLine": "{questions} 个用户问题 × {platforms} 个 AI 平台 × 每题 {samples} 次采样 = {answers} 条原始回答 · 采集方式：{collectedVia}",
+    "runLabel": "检测批次",
+    "exportPdf": "导出 PDF 报告",
+    "pdfSampleHint": "当前为示例报告；接入真实检测任务后将从后端导出完整品牌 PDF。",
+    "gotoPlan": "查看定制优化方案",
+    "gotoDetect": "重新发起检测"
+  },
+  "metrics": {
+    "sectionTitle": "核心指标总览",
+    "geoScore": {
+      "label": "GEO 综合分",
+      "detail": "行业前三均值 {top3}",
+      "detailLive": "满分 100 · {via}"
+    },
+    "mentionRate": {
+      "label": "提及率",
+      "detail": "{mentioned} / {total} 条提到品牌"
+    },
+    "top1Rate": {
+      "label": "首位提及率",
+      "detail": "平均排第 {avgRank} 位"
+    },
+    "avgRank": {
+      "label": "平均排名",
+      "detail": "被提及时推荐列表均位",
+      "noRank": "—"
+    },
+    "citationRate": {
+      "label": "官网引用率",
+      "detail": "不含不支持引用的平台（{platforms}）",
+      "detailAllSupported": "所有检测平台均支持引用统计"
+    },
+    "sov": {
+      "label": "声量占比 (SOV)",
+      "detail": "品牌提及占品牌+竞品总提及比例"
+    },
+    "sentiment": {
+      "label": "情感倾向",
+      "positive": "正面",
+      "neutral": "中性",
+      "negative": "负面"
+    },
+    "accuracy": {
+      "label": "信息准确度",
+      "detail": "发现 {issues} 条关键事实偏差"
+    }
+  },
+  "matrix": {
+    "title": "平台 × 决策阶段热力矩阵",
+    "hint": "展示各 AI 平台在不同购买阶段的提及率；点击单元格可联动筛选下方回答。",
+    "caption": "AI 平台在不同决策阶段的品牌提及率与官网引用率矩阵",
+    "platformHeader": "平台",
+    "overallMentionHeader": "总提及率",
+    "citationRateHeader": "官网引用率",
+    "unsupported": "不支持",
+    "unsupportedTitle": "该平台官方接口不返回结构化引用链接，无法统计引用率",
+    "unsupportedNote": "注：{platforms} 不提供结构化引用数据，引用率列标注为“不支持”，不计为 0%。",
+    "legendLow": "0%",
+    "legendHigh": "60%+",
+    "activeFilterHint": "已联动筛选：{platform} · {stage}",
+    "clearCellFilter": "取消矩阵筛选",
+    "noData": "—"
+  },
+  "sov": {
+    "title": "竞品声量对比 (SOV)",
+    "hint": "在同一批用户问题中，你的品牌与主要竞品在 AI 推荐里的露出占比。",
+    "ownBadge": "你的品牌",
+    "insight": "头部竞品「{leader}」声量占比 {leaderShare}%，约为当前品牌的 {ratio} 倍。",
+    "insightNoOwn": "头部竞品「{leader}」声量占比 {leaderShare}%，当前品牌在本次检测中暂未获得推荐露出。"
+  },
+  "sources": {
+    "title": "AI 引用来源分布",
+    "hint": "支持引用的平台最常采信的域名 Top N，用于指导站外权威内容布局。",
+    "ownBadge": "官网",
+    "empty": "本次检测的回答中暂未返回外部引用来源。",
+    "note": "仅统计提供结构化引用链接的平台（{supported}）；不含 {unsupported}。",
+    "noteAllSupported": "统计范围覆盖本次检测的全部支持引用平台（{supported}）。"
+  },
+  "answers": {
+    "title": "逐条回答明细与顾问批注",
+    "hintPrefix": "展开核对 AI 原始回答原文：",
+    "hintMark": "荧光笔标黄",
+    "hintMiddle": "代表你的品牌提及，",
+    "hintComp": "灰底标签",
+    "hintCompSuffix": "代表竞品提及，",
+    "hintCite": "青绿下划线",
+    "hintSuffix": "代表引用来源。",
+    "filters": {
+      "platformLabel": "按平台筛选",
+      "stageLabel": "按决策阶段筛选",
+      "mentionedLabel": "按是否提及筛选",
+      "allPlatforms": "全部平台",
+      "allStages": "全部阶段",
+      "allMentioned": "全部回答",
+      "mentionedYes": "仅看已提及",
+      "mentionedNo": "仅看未提及",
+      "reset": "重置筛选",
+      "countSummary": "显示 {count} 条示例回答",
+      "countSummaryLive": "显示 {count} 条回答"
+    },
+    "empty": "当前筛选条件下没有匹配的回答记录，请放宽筛选条件或重置。",
+    "questionFallback": "问题 #{index}",
+    "status": {
+      "mentioned": "已提及",
+      "mentionedWithRank": "已提及 · 第 {rank} 位",
+      "notMentioned": "未提及",
+      "ownSiteCited": "引用官网",
+      "sampleBadge": "第 {sample} 次采样"
+    },
+    "meta": {
+      "citationsLabel": "引用来源：",
+      "citationsUnsupported": "不支持引用数据（{platform} 不返回引用链接）",
+      "citationsNone": "无外部引用",
+      "sentimentLabel": "情感：",
+      "sentimentMap": {
+        "positive": "正面",
+        "neutral": "中性",
+        "negative": "负面"
+      },
+      "competitorsLabel": "同题竞品：",
+      "accuracyLabel": "准确度：",
+      "accuracyOk": "事实准确",
+      "accuracyUnchecked": "未核查",
+      "competitorsRecommended": "本条回答推荐了 {competitors}，未提及你的品牌"
+    }
+  },
+  "states": {
+    "loading": "正在加载品牌 AI 可见度报告…",
+    "missingRunTitle": "尚未指定检测批次",
+    "missingRunDesc": "请先在检测流程页发起并完成一次品牌检测，或在 URL 中传入 ?run=<检测ID> 查看对应报告。"
+  },
+  "platforms": {
+    "chatgpt": "ChatGPT",
+    "perplexity": "Perplexity",
+    "deepseek": "DeepSeek",
+    "doubao": "豆包",
+    "kimi": "Kimi",
+    "qwen": "通义千问",
+    "gemini": "Gemini",
+    "claude": "Claude",
+    "yuanbao": "腾讯元宝"
+  },
+  "stages": {
+    "discover": "发现问题",
+    "solution": "找方案",
+    "compare": "比较",
+    "choose_brand": "选品牌",
+    "brand_check": "品牌认知"
+  }
+}

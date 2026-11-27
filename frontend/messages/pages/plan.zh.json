@@ -1,0 +1,249 @@
+{
+  "meta": {
+    "title": "定制优化方案 · 回响 GEO",
+    "description": "基于 AI 可见度检测数据生成的定制优化方案：缺口优先级、站内/站外/纠错动作与复测前后对比。"
+  },
+  "subnav": {
+    "home": "首页",
+    "detect": "检测",
+    "report": "报告",
+    "plan": "定制方案",
+    "anchorGaps": "差距清单",
+    "anchorActions": "三栏方案",
+    "anchorRetest": "复测对比",
+    "anchorService": "定制服务"
+  },
+  "badges": {
+    "sample": "示例数据",
+    "custom": "按本次检测数据定制"
+  },
+  "hero": {
+    "heading": "为 {brand} 定制的 GEO 优化方案",
+    "runMeta": "检测批次：{runId} · 生成于 {date}",
+    "diagnosisLabel": "顾问一句话诊断",
+    "basisQuestions": "{questions} 个用户问题 × {platforms} 个平台 × {samples} 次采样 = {answers} 条 AI 回答",
+    "basisScore": "基线 GEO 综合分 {score}",
+    "basisGaps": "已定位 {count} 个核心缺口",
+    "basisRetest": "建议 {days} 天后同题复测",
+    "bookCta": "预约定制方案",
+    "reportCta": "回看检测报告"
+  },
+  "gaps": {
+    "heading": "哪里在丢掉用户：差距清单",
+    "lead": "以下缺口全部由检测数据自动归纳：按影响题数与转化阶段排定优先级，每条均可展开核对关联用户问题。",
+    "filterLabel": "按优先级筛选",
+    "filters": {
+      "all": "全部",
+      "p1": "优先 P1",
+      "p2": "其次 P2",
+      "p3": "观察 P3"
+    },
+    "priorityLabels": {
+      "1": "优先 P1",
+      "2": "其次 P2",
+      "3": "观察 P3"
+    },
+    "categoryLabels": {
+      "scenario": "场景缺口",
+      "stage": "决策阶段缺口",
+      "accuracy": "事实准确度",
+      "technical": "技术与抓取"
+    },
+    "evidenceLabel": "数据依据",
+    "affectedCount": "影响 {count} 个问题",
+    "toggleShow": "展开关联问题（{count} 题）",
+    "toggleHide": "收起关联问题",
+    "missingOn": "未提及平台：",
+    "competitorsIn": "被推荐竞品：",
+    "noMissingPlatform": "已提及，但存在事实误差",
+    "questionFallback": "问题 #{index}",
+    "emptyFiltered": "当前筛选优先级下暂无缺口记录。"
+  },
+  "actions": {
+    "heading": "怎么改：站内 / 站外 / 纠错三栏方案",
+    "lead": "每条动作都写明来自哪组检测数据与预估工作量，可直接对照执行或交给顾问团队推进。",
+    "effortFilterLabel": "按工作量筛选",
+    "effortGuide": "低：1–2 天可改 · 中：1–2 周内容建设 · 高：2–4 周多篇实测铺设",
+    "effortFilters": {
+      "all": "全部工作量",
+      "low": "低工作量",
+      "medium": "中工作量",
+      "high": "高工作量"
+    },
+    "effortBadges": {
+      "low": "工作量：低",
+      "medium": "工作量：中",
+      "high": "工作量：高"
+    },
+    "columns": {
+      "onsite": {
+        "title": "站内优化",
+        "subtitle": "围绕官网结构、结构化数据与 AI 爬虫放行"
+      },
+      "offsite": {
+        "title": "站外布局",
+        "subtitle": "聚焦本次检测中 AI 最常引用的权威站点"
+      },
+      "corrections": {
+        "title": "事实纠错",
+        "subtitle": "消除品牌词回答中的参数误述与旧信息"
+      }
+    },
+    "reasonLabel": "数据依据：",
+    "auditLabel": "站内检测：",
+    "questionsLabel": "对应问题：",
+    "questionsCount": "覆盖 {count} 题",
+    "questionFallback": "问题 #{index}",
+    "citationShare": "占 AI 引用 {share}%",
+    "wrongLabel": "AI 误述",
+    "correctLabel": "官网准确值",
+    "wrongInLabel": "出错平台：",
+    "publishLabel": "建议发布渠道：",
+    "emptyColumn": "当前工作量筛选下，本栏暂无待执行项。"
+  },
+  "retest": {
+    "heading": "做完怎么验证：复测前后对比",
+    "lead": "执行优化后用完全相同的用户问题集再跑一遍，只看提及率、引用率与声量占比的真实变化。",
+    "modeActual": "优化前 vs 30 天复测（示例）",
+    "modeTarget": "优化前 vs 季度目标（规划）",
+    "noCompareTitle": "复测目标规划（尚无复测数据）",
+    "noCompareDesc": "本次检测为基线数据。按上方站内、站外与纠错方案落地执行并在 {days} 天后发起复测，即可在此查看前后指标对比。",
+    "beforeBadge": "优化前基线",
+    "afterBadge": "30 天复测",
+    "targetBadge": "季度目标",
+    "metrics": {
+      "mentionRate": "品牌提及率",
+      "citationRate": "官网引用率",
+      "sov": "竞品声量占比 SOV"
+    },
+    "targetLabel": "目标 {value}",
+    "reached": "已达标",
+    "inProgress": "稳步推进",
+    "deltaPp": "+{value} pp",
+    "tableTitle": "各 AI 平台复测明细",
+    "tableHeaders": {
+      "platform": "平台",
+      "mentionBeforeAfter": "提及率（前 → 后）",
+      "citationBeforeAfter": "官网引用率（前 → 后）"
+    },
+    "summaryTitle": "复测结论与已落地动作",
+    "scoreSummary": "GEO 综合分",
+    "accuracySummary": "事实准确度",
+    "actionsDoneHeading": "30 天内促成提升的关键动作"
+  },
+  "service": {
+    "heading": "把方案落下去：我们怎么和你一起做",
+    "lead": "先检测，再按你的数据定制方案，执行后一定用同一套问题复测对比。",
+    "customCalloutTitle": "当前方案已依据 {brand} 的 {answers} 条检测记录生成",
+    "customCalloutBody": "已定位 {gaps} 个核心缺口、拆解 {actions} 条可执行动作（含站内、站外与纠错）。你可以由内部团队按方案自执行，也可以预约我们的顾问团队包月推进并负责 30 天复测验收。",
+    "steps": [
+      {
+        "title": "检测",
+        "desc": "站在真实用户角度生成问题，跑遍主流 AI 平台"
+      },
+      {
+        "title": "方案",
+        "desc": "按缺口、站内/站外/纠错给出带数据依据的行动清单"
+      },
+      {
+        "title": "执行",
+        "desc": "与你的团队协作重构页面、铺设高引用站外内容"
+      },
+      {
+        "title": "复测",
+        "desc": "30 天后用完全相同的问题再测一遍，用数据证明效果"
+      }
+    ],
+    "tiers": [
+      {
+        "id": "diagnostic",
+        "name": "诊断报告",
+        "price": "免费",
+        "priceNote": "首次品牌检测",
+        "featured": false,
+        "features": [
+          "20 个用户问题 × 3 个主流平台",
+          "提及率、引用率与竞品声量对比",
+          "Top 3 核心内容缺口与基础建议"
+        ],
+        "cta": "重新发起免费检测"
+      },
+      {
+        "id": "quarterly",
+        "name": "季度定制优化",
+        "price": "按品牌报价",
+        "priceNote": "90 天闭环交付",
+        "featured": true,
+        "features": [
+          "60+ 用户问题 × 8 个平台每月全量检测",
+          "站内页面重构 + 高引用渠道内容落地执行",
+          "30 天 / 90 天同题复测前后对比报告"
+        ],
+        "cta": "预约定制方案"
+      },
+      {
+        "id": "annual",
+        "name": "年度托管",
+        "price": "按品牌报价",
+        "priceNote": "持续声量护城河",
+        "featured": false,
+        "features": [
+          "每周监测与竞品/参数异常实时提醒",
+          "新品上市前 GEO 问答与权威词条预埋",
+          "专属 GEO 顾问一对一季度复盘"
+        ],
+        "cta": "预约年度顾问"
+      }
+    ]
+  },
+  "modal": {
+    "title": "预约 {brand} 定制优化方案",
+    "subtitle": "我们已带入本次检测识别的优先缺口，顾问将在 1 个工作日内带着针对性排期与报价联系你。",
+    "closeLabel": "关闭弹窗",
+    "tierLabel": "意向服务套餐",
+    "brandLabel": "品牌名称",
+    "siteLabel": "品牌官网",
+    "contactNameLabel": "联系人称呼",
+    "contactNamePlaceholder": "如：陈女士 / 市场负责人",
+    "contactInfoLabel": "微信或工作邮箱",
+    "contactInfoPlaceholder": "微信号或 name@company.com",
+    "gapsLabel": "本次优先想解决的缺口（可多选）",
+    "notesLabel": "补充需求（选填）",
+    "notesPlaceholder": "例如：下月有新品净水器上市，希望重点提升知乎与豆包提及率",
+    "submitBtn": "提交定制预约",
+    "submittingBtn": "提交中…",
+    "cancelBtn": "暂不预约",
+    "validationError": "请填写联系人称呼和联系方式（微信或邮箱）。",
+    "submitErrorFallback": "预约提交失败，请检查填写内容后重试。",
+    "successTitle": "已收到 {brand} 的定制方案预约",
+    "successBody": "预约编号 {inquiryId}。顾问会结合你勾选的 {gapCount} 项优先缺口，在 1 个工作日内通过 {contactInfo} 与你确认执行排期。",
+    "mockNoticeTitle": "示例模式，未实际提交",
+    "mockNoticeBody": "当前处于未连接后端的本地示例模式，{brand} 的 {gapCount} 项预约信息未实际提交到服务器。配置 NEXT_PUBLIC_API_BASE 后可真实保存预约。",
+    "doneBtn": "回到方案页"
+  },
+  "stages": {
+    "discover": "发现问题",
+    "solution": "找方案",
+    "compare": "比较",
+    "choose_brand": "选品牌",
+    "brand_check": "品牌认知"
+  },
+  "platforms": {
+    "chatgpt": "ChatGPT",
+    "perplexity": "Perplexity",
+    "deepseek": "DeepSeek",
+    "gemini": "Gemini",
+    "claude": "Claude",
+    "doubao": "豆包",
+    "kimi": "Kimi",
+    "qwen": "通义千问",
+    "yuanbao": "腾讯元宝"
+  },
+  "states": {
+    "loading": "正在根据检测数据生成定制优化方案…",
+    "error": "加载方案数据失败，请稍后重试。",
+    "missingRunTitle": "尚未指定检测批次",
+    "missingRunDesc": "请先在检测流程页发起并完成一次品牌检测，或从报告页点击「查看定制优化方案」进入。",
+    "gotoDetect": "前往发起检测"
+  }
+}

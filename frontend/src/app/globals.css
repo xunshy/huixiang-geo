@@ -1,0 +1,222 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #f6f7f4;
+  --ink: #16213a;
+  --slate: #5a6377;
+  --rule: #d7dbe2;
+  --marker: #ffe45c;
+  --cite: #0e7a6b;
+  --cite-hover: #0b665a;
+  --absent: #c2410c;
+  --card: #ffffff;
+  --verdict: #fafbf9;
+  --serif: var(--font-noto-serif-sc), "Noto Serif SC", "Songti SC", "SimSun", serif;
+  --sans: var(--font-noto-sans-sc), "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-slate: var(--slate);
+  --color-rule: var(--rule);
+  --color-marker: var(--marker);
+  --color-cite: var(--cite);
+  --color-cite-hover: var(--cite-hover);
+  --color-absent: var(--absent);
+  --color-card: var(--card);
+  --color-verdict: var(--verdict);
+
+  --font-serif: var(--serif);
+  --font-sans: var(--sans);
+
+  --text-xs-scale: 0.875rem; /* 14px */
+  --text-base-scale: 1rem;    /* 16px */
+  --text-lg-scale: 1.25rem;   /* 20px */
+  --text-xl-scale: 1.5625rem; /* 25px */
+  --text-2xl-scale: 1.9375rem;/* 31px */
+  --text-3xl-scale: 2.4375rem;/* 39px */
+  --text-4xl-scale: 3.0625rem;/* 49px */
+
+  --radius-card: 14px;
+  --radius-control: 8px;
+  --radius-pill: 999px;
+
+  --shadow-chat: 0 1px 0 var(--rule), 0 24px 48px -28px rgba(22, 33, 58, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--cite);
+}
+
+:focus-visible {
+  outline: 2px solid var(--cite);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding-inline: 20px;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--serif);
+  font-weight: 700;
+  line-height: 1.3;
+  margin: 0;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Marker highlight for brand mentions only */
+mark,
+.mk {
+  background: linear-gradient(
+    transparent 18%,
+    var(--marker) 18%,
+    var(--marker) 88%,
+    transparent 88%
+  );
+  color: inherit;
+  padding: 0 0.12em;
+}
+
+/* Animated highlighter swipe in Hero */
+.hl {
+  background-size: 0 100%;
+  background-repeat: no-repeat;
+  background-image: linear-gradient(
+    transparent 18%,
+    var(--marker) 18%,
+    var(--marker) 88%,
+    transparent 88%
+  );
+  transition: background-size 0.6s ease;
+}
+
+.hl.show {
+  background-size: 100% 100%;
+}
+
+/* Citation underline & superscript */
+.ct {
+  border-bottom: 2px solid var(--cite);
+}
+
+sup.c {
+  color: var(--cite);
+  font-size: 11px;
+  font-weight: 700;
+  margin-left: 1px;
+}
+
+/* Reveal fade */
+.reveal {
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.reveal.show {
+  opacity: 1;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 1;
+  padding: 13px 20px;
+  border-radius: 8px;
+  border: 1px solid var(--cite);
+  background: var(--cite);
+  color: #ffffff;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+
+.btn:hover {
+  background: var(--cite-hover);
+}
+
+.btn.ghost {
+  background: transparent;
+  color: var(--cite);
+}
+
+.btn.ghost:hover {
+  background: rgba(14, 122, 107, 0.07);
+}
+
+/* Details summary marker cleanup */
+.ans summary {
+  list-style: none;
+}
+
+.ans summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Service steps numbered top border */
+.steps {
+  list-style: none;
+  margin: 0 0 48px;
+  padding: 0;
+  counter-reset: step-counter;
+}
+
+.steps li {
+  counter-increment: step-counter;
+  border-top: 2px solid var(--ink);
+  padding-top: 16px;
+}
+
+.steps li::before {
+  content: counter(step-counter);
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 25px;
+  line-height: 1.2;
+  display: block;
+  margin-bottom: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal,
+  .hl,
+  .btn {
+    transition: none;
+  }
+}

@@ -1,0 +1,249 @@
+{
+  "meta": {
+    "title": "Custom Optimization Plan · Echo GEO",
+    "description": "Data-driven GEO optimization plan built from your AI visibility audit: prioritized gaps, on-site/off-site/fact-correction actions, and before/after re-test comparison."
+  },
+  "subnav": {
+    "home": "Home",
+    "detect": "Audit",
+    "report": "Report",
+    "plan": "Custom Plan",
+    "anchorGaps": "Content Gaps",
+    "anchorActions": "Action Plan",
+    "anchorRetest": "Re-test Lift",
+    "anchorService": "Services"
+  },
+  "badges": {
+    "sample": "Sample Data",
+    "custom": "Tailored from Your Audit"
+  },
+  "hero": {
+    "heading": "Custom GEO Optimization Plan for {brand}",
+    "runMeta": "Audit Run: {runId} · Generated {date}",
+    "diagnosisLabel": "Advisor One-Line Diagnosis",
+    "basisQuestions": "{questions} user queries × {platforms} platforms × {samples} samples = {answers} AI answers",
+    "basisScore": "Baseline GEO Score {score}",
+    "basisGaps": "{count} core gaps identified",
+    "basisRetest": "Re-test recommended in {days} days",
+    "bookCta": "Book Custom Plan",
+    "reportCta": "Review Audit Report"
+  },
+  "gaps": {
+    "heading": "Where You Lose Visibility: Prioritized Gaps",
+    "lead": "Every gap below is derived from your audit responses—ranked by affected queries and buyer stage, with expandable question-level proof.",
+    "filterLabel": "Filter by priority",
+    "filters": {
+      "all": "All",
+      "p1": "P1 Priority",
+      "p2": "P2 Secondary",
+      "p3": "Watch"
+    },
+    "priorityLabels": {
+      "1": "P1 Priority",
+      "2": "P2 Secondary",
+      "3": "Watch"
+    },
+    "categoryLabels": {
+      "scenario": "Scenario Gap",
+      "stage": "Funnel Stage Gap",
+      "accuracy": "Fact Accuracy",
+      "technical": "Technical & Crawl"
+    },
+    "evidenceLabel": "Audit Evidence",
+    "affectedCount": "{count} queries affected",
+    "toggleShow": "Inspect linked queries ({count})",
+    "toggleHide": "Hide linked queries",
+    "missingOn": "Missing on:",
+    "competitorsIn": "Recommended competitors:",
+    "noMissingPlatform": "Brand mentioned, but facts inaccurate",
+    "questionFallback": "Question #{index}",
+    "emptyFiltered": "No gaps match the selected priority filter."
+  },
+  "actions": {
+    "heading": "What to Fix: On-site / Off-site / Fact Corrections",
+    "lead": "Each action cites its exact audit basis and estimated effort so your team—or our strategists—can execute without guesswork.",
+    "effortFilterLabel": "Filter by effort",
+    "effortGuide": "Low: 1–2 days · Medium: 1–2 weeks · High: 2–4 weeks multi-asset rollout",
+    "effortFilters": {
+      "all": "All Effort",
+      "low": "Low",
+      "medium": "Medium",
+      "high": "High"
+    },
+    "effortBadges": {
+      "low": "Effort: Low",
+      "medium": "Effort: Medium",
+      "high": "Effort: High"
+    },
+    "columns": {
+      "onsite": {
+        "title": "On-site",
+        "subtitle": "Site structure, Schema markup, and AI crawler access"
+      },
+      "offsite": {
+        "title": "Off-site",
+        "subtitle": "Focus on domains most cited by AI in your audit"
+      },
+      "corrections": {
+        "title": "Fact Corrections",
+        "subtitle": "Resolve misstated specs in branded AI responses"
+      }
+    },
+    "reasonLabel": "Data Basis:",
+    "auditLabel": "Site Audit:",
+    "questionsLabel": "Linked Queries:",
+    "questionsCount": "{count} queries",
+    "questionFallback": "Question #{index}",
+    "citationShare": "{share}% of AI citations",
+    "wrongLabel": "AI Misstated",
+    "correctLabel": "Official Spec",
+    "wrongInLabel": "Affected platforms:",
+    "publishLabel": "Where to publish:",
+    "emptyColumn": "No actions match the selected effort level in this column."
+  },
+  "retest": {
+    "heading": "How We Prove Lift: Before & After Re-test",
+    "lead": "After execution, we re-run the exact same query set and measure real shifts in mention rate, site citations, and share of voice.",
+    "modeActual": "Baseline vs. 30-Day Re-test (Sample)",
+    "modeTarget": "Baseline vs. Quarterly Target",
+    "noCompareTitle": "Retest Targets (No Re-test Run Yet)",
+    "noCompareDesc": "This is your baseline audit. Implement the on-site, off-site, and correction actions above and re-run after {days} days to compare before-and-after lift here.",
+    "beforeBadge": "Baseline",
+    "afterBadge": "30-Day Re-test",
+    "targetBadge": "Target",
+    "metrics": {
+      "mentionRate": "Mention Rate",
+      "citationRate": "Site Citation Rate",
+      "sov": "Share of Voice (SOV)"
+    },
+    "targetLabel": "Target {value}",
+    "reached": "Target Reached",
+    "inProgress": "Projected",
+    "deltaPp": "+{value} pp",
+    "tableTitle": "Per-Platform Re-test Breakdown",
+    "tableHeaders": {
+      "platform": "Platform",
+      "mentionBeforeAfter": "Mention Rate (Before → After)",
+      "citationBeforeAfter": "Site Citation (Before → After)"
+    },
+    "summaryTitle": "Re-test Takeaways & Completed Actions",
+    "scoreSummary": "GEO Score",
+    "accuracySummary": "Fact Accuracy",
+    "actionsDoneHeading": "Key actions executed over 30 days"
+  },
+  "service": {
+    "heading": "How We Execute With Your Team",
+    "lead": "Audit first, customize next, and always re-test with the exact same query set to verify lift.",
+    "customCalloutTitle": "Built directly from {brand}'s {answers} audited AI responses",
+    "customCalloutBody": "We pinpointed {gaps} prioritized gaps and mapped {actions} concrete actions across on-site, off-site, and fact corrections. Execute in-house with this blueprint, or partner with our team for hands-on delivery and 30-day re-testing.",
+    "steps": [
+      {
+        "title": "Audit",
+        "desc": "Generate customer-perspective queries and run them across major AI engines"
+      },
+      {
+        "title": "Plan",
+        "desc": "Deliver data-backed gaps and on-site, off-site, and correction priorities"
+      },
+      {
+        "title": "Execute",
+        "desc": "Work with your team to ship structured pages and high-citation coverage"
+      },
+      {
+        "title": "Re-test",
+        "desc": "Re-run the identical prompt set after 30 days to verify before/after lift"
+      }
+    ],
+    "tiers": [
+      {
+        "id": "diagnostic",
+        "name": "Diagnostic Audit",
+        "price": "Free",
+        "priceNote": "First brand audit",
+        "featured": false,
+        "features": [
+          "20 customer queries × 3 major AI platforms",
+          "Mention rate, citation rate & competitor SOV",
+          "Top 3 content gaps with starter guidance"
+        ],
+        "cta": "Run Another Free Audit"
+      },
+      {
+        "id": "quarterly",
+        "name": "Quarterly Custom GEO",
+        "price": "Custom Quote",
+        "priceNote": "90-day full cycle",
+        "featured": true,
+        "features": [
+          "60+ queries × 8 platforms tracked monthly",
+          "Full on-site & off-site execution + fact fixes",
+          "30-day & 90-day before/after re-test reports"
+        ],
+        "cta": "Book Custom Plan"
+      },
+      {
+        "id": "annual",
+        "name": "Annual Managed",
+        "price": "Custom Quote",
+        "priceNote": "Continuous visibility",
+        "featured": false,
+        "features": [
+          "Weekly tracking with spec & competitor drift alerts",
+          "Pre-launch GEO seeding for upcoming products",
+          "Dedicated GEO strategist & quarterly reviews"
+        ],
+        "cta": "Book Annual Strategist"
+      }
+    ]
+  },
+  "modal": {
+    "title": "Book Custom Plan for {brand}",
+    "subtitle": "Your prioritized audit gaps are pre-loaded below. A strategist will follow up within 1 business day with a tailored timeline and quote.",
+    "closeLabel": "Close modal",
+    "tierLabel": "Selected Service Tier",
+    "brandLabel": "Brand Name",
+    "siteLabel": "Official Website",
+    "contactNameLabel": "Your Name & Role",
+    "contactNamePlaceholder": "e.g. Alex Chen / Head of Growth",
+    "contactInfoLabel": "Work Email or WeChat",
+    "contactInfoPlaceholder": "name@company.com or WeChat ID",
+    "gapsLabel": "Priority gaps to tackle first (select any)",
+    "notesLabel": "Additional Context (Optional)",
+    "notesPlaceholder": "e.g. Launching a new product next month; prioritizing ChatGPT citations and Zhihu coverage",
+    "submitBtn": "Submit Custom Request",
+    "submittingBtn": "Submitting...",
+    "cancelBtn": "Cancel",
+    "validationError": "Please provide both your name and a work email or WeChat ID.",
+    "submitErrorFallback": "Failed to submit booking request. Please review your details and try again.",
+    "successTitle": "Custom Plan Request Received for {brand}",
+    "successBody": "Reference {inquiryId}. Our strategist will review your {gapCount} selected priority gaps and reach out via {contactInfo} within 1 business day.",
+    "mockNoticeTitle": "Demo mode — not actually submitted",
+    "mockNoticeBody": "Running in offline demo mode without a connected backend. Your {gapCount} selected gaps for {brand} were not submitted. Configure NEXT_PUBLIC_API_BASE to enable real booking persistence.",
+    "doneBtn": "Back to Plan"
+  },
+  "stages": {
+    "discover": "Discover",
+    "solution": "Solution",
+    "compare": "Compare",
+    "choose_brand": "Choose Brand",
+    "brand_check": "Brand Check"
+  },
+  "platforms": {
+    "chatgpt": "ChatGPT",
+    "perplexity": "Perplexity",
+    "deepseek": "DeepSeek",
+    "gemini": "Gemini",
+    "claude": "Claude",
+    "doubao": "Doubao",
+    "kimi": "Kimi",
+    "qwen": "Qwen",
+    "yuanbao": "Yuanbao"
+  },
+  "states": {
+    "loading": "Generating your custom optimization plan from audit data...",
+    "error": "Unable to load optimization plan. Please try again.",
+    "missingRunTitle": "No Audit Run Selected",
+    "missingRunDesc": "Complete an audit run first or open this page from a report's \"View Custom Optimization Plan\" button.",
+    "gotoDetect": "Start New Audit"
+  }
+}

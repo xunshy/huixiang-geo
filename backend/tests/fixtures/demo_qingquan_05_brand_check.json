@@ -1,0 +1,26 @@
+{
+  "test_data": true,
+  "note": "模拟平台回答。DeepSeek 的 3:1 是刻意设置的测试错误，示例官网为 2:1。",
+  "question": "清泉 RO600 的废水比是多少？",
+  "stage": "brand_check",
+  "intent": "验证废水比参数",
+  "default": {
+    "text": "清泉 RO600 的产品页标注废水比为 2:1，购买时可再核对型号和使用条件。"
+  },
+  "platforms": {
+    "chatgpt": {
+      "text": "清泉 RO600 的官网产品页将废水比标为 2:1。购买前建议再核对安装版本，以及该数字对应的工作条件。",
+      "citations": ["https://qingquan.example/products/ro600"],
+      "analysis": {"mentioned": true, "own_site_cited": true, "sentiment": "neutral", "accuracy": {"checked": true, "ok": true, "issues": []}}
+    },
+    "perplexity": {
+      "text": "清泉 RO600 的产品介绍给出的废水比是 2:1。最好以与你订单型号一致的说明书为准。",
+      "citations": ["https://qingquan.example/products/ro600"],
+      "analysis": {"mentioned": true, "own_site_cited": true, "sentiment": "neutral", "accuracy": {"checked": true, "ok": true, "issues": []}}
+    },
+    "deepseek": {
+      "text": "清泉 RO600 的废水比是 3:1。水温和进水压力可能让实际排水量发生变化。",
+      "analysis": {"mentioned": true, "sentiment": "neutral", "accuracy": {"checked": true, "ok": false, "issues": [{"fact": "废水比", "expected": "2:1", "stated": "3:1", "evidence": "废水比是 3:1"}]}}
+    }
+  }
+}

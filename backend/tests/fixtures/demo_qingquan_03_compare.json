@@ -1,0 +1,27 @@
+{
+  "test_data": true,
+  "note": "模拟平台回答与引用，仅供开发联调。",
+  "question": "反渗透和超滤哪种更适合两三个人喝水做饭？",
+  "stage": "compare",
+  "intent": "比较两类净水技术",
+  "constraint": "两到三人家庭",
+  "default": {
+    "text": "回到原水硬度和你希望改善什么。对水垢比较敏感就先看反渗透。如果只想做基础过滤，也可以比较超滤的进水和维护要求。"
+  },
+  "platforms": {
+    "chatgpt": {
+      "text": "如果烧水后水垢多，优先比较反渗透。可以先用清泉 RO600 的参数页核对尺寸、进水条件和换芯空间。原水硬度不高、主要想滤掉悬浮物时，再看超滤。",
+      "citations": ["https://qingquan.example/products/ro600", "https://zhihu.com/question/66000103"],
+      "analysis": {"mentioned": true, "own_site_cited": true, "sentiment": "neutral"}
+    },
+    "perplexity": {
+      "text": "硬水场景下，反渗透通常更值得优先比较。把沁源和碧水的同档机型放一起看，按实际用水量核算滤芯成本和废水排放。",
+      "citations": ["https://www.smzdm.com/p/66000103/"],
+      "analysis": {"competitors": [{"name": "沁源", "rank": null, "sentiment": "neutral"}, {"name": "碧水", "rank": null, "sentiment": "neutral"}]}
+    },
+    "deepseek": {
+      "text": "两三个人做饭、冲茶，先估计每天实际用多少。清泉的反渗透型号可以纳入筛选，还要对照换芯费用和橱柜是否放得下。",
+      "analysis": {"mentioned": true, "sentiment": "positive"}
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "score": 38,
+  "metrics": {
+    "mention_rate": 0.21,
+    "top1_rate": 0.06,
+    "avg_rank": 3.4,
+    "citation_rate": 0.04,
+    "sov": 0.14,
+    "sentiment": {"positive": 0.3, "neutral": 0.6, "negative": 0.1},
+    "accuracy_rate": 0.82
+  },
+  "by_platform": {
+    "chatgpt": {"mention_rate": 0.2, "citation_rate": 0},
+    "perplexity": {"mention_rate": 0.36, "citation_rate": 0.12},
+    "deepseek": {"mention_rate": 0.25, "citation_rate": null},
+    "gemini": {"mention_rate": 0.18, "citation_rate": 0.06},
+    "doubao": {"mention_rate": 0.17, "citation_rate": 0.02},
+    "qwen": {"mention_rate": 0.1, "citation_rate": null}
+  },
+  "matrix": {
+    "chatgpt": {"discover": 0.22, "solution": 0.17, "compare": 0.11, "choose_brand": 0, "brand_check": 0.6},
+    "perplexity": {"discover": 0.44, "solution": 0.39, "compare": 0.28, "choose_brand": 0.17, "brand_check": 0.8},
+    "deepseek": {"discover": 0.33, "solution": 0.28, "compare": 0.22, "choose_brand": 0.11, "brand_check": 0.6},
+    "gemini": {"discover": 0.25, "solution": 0.21, "compare": 0.16, "choose_brand": 0.1},
+    "doubao": {"discover": 0.17, "solution": 0.11, "compare": 0.06, "choose_brand": 0},
+    "qwen": {"discover": 0.13, "solution": 0.11, "compare": 0.08, "choose_brand": 0.08}
+  },
+  "competitors_sov": {"沁源": 0.39, "碧水": 0.28},
+  "citation_sources": [
+    {"domain": "zhihu.com", "share": 0.31},
+    {"domain": "smzdm.com", "share": 0.18},
+    {"domain": "xiaohongshu.com", "share": 0.14},
+    {"domain": "baike.baidu.com", "share": 0.09},
+    {"domain": "qingquan.example", "share": 0.04}
+  ],
+  "meta": {
+    "questions": 24,
+    "platforms": 6,
+    "samples": 3,
+    "answers": 432,
+    "collected_via": "MockProvider"
+  }
+}

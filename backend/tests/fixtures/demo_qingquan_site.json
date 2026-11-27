@@ -1,0 +1,26 @@
+{
+  "test_data": true,
+  "note": "清泉净水器离线联调样例，品牌、产品、官网及参数均为测试数据。",
+  "project": {
+    "site_url": "https://qingquan.example/",
+    "industry": "家用净水器",
+    "products": ["清泉 RO600 厨下反渗透净水器"],
+    "aliases": ["清泉", "QingQuan", "清泉 RO600"],
+    "competitors": [{"name": "沁源", "aliases": ["QinYuan"]}, "碧水"],
+    "locale": "zh-CN"
+  },
+  "profile": {
+    "brand": "清泉",
+    "aliases": ["清泉", "QingQuan", "清泉 RO600"],
+    "business": "提供租房和家庭饮用水净化设备",
+    "products": [{"name": "清泉 RO600", "category": "厨下反渗透净水器", "key_specs": {"废水比": "2:1"}}],
+    "selling_points": ["更换滤芯时无需移开机器"],
+    "audience": ["租房上班族", "两到三人的家庭"],
+    "pain_points": ["烧水壶有白垢", "租房不能在台面打孔"],
+    "scenarios": ["租房厨房饮用水", "家中做饭冲茶"],
+    "price_range": null,
+    "regions": [],
+    "facts": [{"key": "废水比", "value": "2:1", "source_url": "https://qingquan.example/products/ro600"}],
+    "missing": ["未公开年度滤芯总费用"]
+  }
+}

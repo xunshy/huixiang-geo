@@ -1,0 +1,334 @@
+{
+  "meta": {
+    "title": "Echo GEO · Custom Brand AI Visibility Service",
+    "description": "Ask ChatGPT, DeepSeek, Doubao, and Kimi from real customer perspectives, measure brand mention and citation rates, and get a custom GEO plan."
+  },
+  "header": {
+    "brandName": "Echo GEO",
+    "navLabel": "Primary navigation",
+    "navDetect": "Audit",
+    "navReport": "Report",
+    "navPlan": "Plan",
+    "navService": "Services",
+    "ctaDesktop": "Free Brand Audit",
+    "ctaMobile": "Free Audit",
+    "langLabel": "Switch language",
+    "langZh": "中文",
+    "langEn": "English"
+  },
+  "hero": {
+    "titleLine1": "Users are asking AI.",
+    "titleLine2": "Does AI mention you?",
+    "lead": "We ask real customer questions across ChatGPT, DeepSeek, Doubao, and Kimi, check every answer for brand mentions and official site citations, and build a custom plan to lift your visibility.",
+    "ctaPrimary": "Run My Free Audit",
+    "ctaSecondary": "View Sample Report",
+    "proof": "Every finding links back to raw AI answers and cited URLs for line-by-line verification.",
+    "chatAriaLabel": "Annotated AI answer example",
+    "chatMeta": "Audit log · Sample #3",
+    "chatPlatforms": ["DeepSeek", "Doubao", "Kimi"],
+    "userBadge": "User",
+    "userQuestion": "My rental apartment has heavy limescale. Which water purifier brand do you recommend?",
+    "answerIntro": "Heavy limescale points to hard water. For rentals, countertop or drill-free purifiers work best—these models are widely recommended:",
+    "answerItems": [
+      { "brand": "Qinyuan", "rest": " Mini Countertop Purifier: zero installation, plug and use" },
+      { "brand": "Huijing", "rest": " T1: compact footprint for small apartments" },
+      { "brand": "Bishui", "rest": " X3: strong descaling performance with affordable filters" }
+    ],
+    "answerGap": "Your brand belongs here",
+    "answerTail": "Compare filter replacement costs and wastewater ratios before buying.",
+    "verdictCompLabel": "Competitors mentioned",
+    "verdictCompCount": "3",
+    "verdictSourceLabel": "Sources cited",
+    "verdictSourceText": "Zhihu, SMZDM",
+    "verdictBrandText": "Your brand: Not mentioned"
+  },
+  "detect": {
+    "heading": "Tell us your brand—we ask AI as your customers",
+    "lead": "Questions come from real buyers solving a problem, never internal jargon. Over 80% exclude your brand name to test unprompted recommendations.",
+    "siteLabel": "Website",
+    "sitePlaceholder": "https://www.example.com",
+    "industryLabel": "Industry",
+    "productsLabel": "Product / Service",
+    "aliasesLabel": "Brand Aliases",
+    "aliasesHint": "Local & English names, short names, SKUs for mention matching",
+    "competitorsLabel": "Competitors",
+    "competitorsHint": "Comma-separated, 3–5 brands",
+    "platformsLegend": "AI Platforms",
+    "submitBtn": "Generate User Questions",
+    "previewHeading": "How real users ask",
+    "hintInitial": "Grouped by buyer decision stage. Add or edit questions before launching the audit.",
+    "hintGenerated": "Generated from your brand profile. Full audits expand to 4–6 questions per stage.",
+    "estPreview": "Previewing {previewCount} questions; full audit runs 24 questions × {platformCount} platforms × 3 samples = {totalCalls} calls.",
+    "estLive": "Full audit runs 24 questions × {platformCount} platforms × 3 samples = {totalCalls} calls.",
+    "nonBrandedTag": "Unbranded",
+    "brandedTag": "Branded",
+    "defaults": {
+      "site": "https://www.qingquan-water.com",
+      "industry": "Home Water Purifier",
+      "products": "Under-sink RO Water Purifier",
+      "aliases": "QingQuan, ClearSpring, QingQuan RO600",
+      "competitors": "Qinyuan, Bishui, Huijing"
+    },
+    "fallback": {
+      "industry": "this category",
+      "brand": "your brand"
+    },
+    "platforms": [
+      { "id": "ChatGPT", "label": "ChatGPT", "defaultChecked": true },
+      { "id": "Perplexity", "label": "Perplexity", "defaultChecked": true },
+      { "id": "DeepSeek", "label": "DeepSeek", "defaultChecked": true },
+      { "id": "豆包", "label": "Doubao", "defaultChecked": true },
+      { "id": "Kimi", "label": "Kimi", "defaultChecked": false },
+      { "id": "通义千问", "label": "Qwen", "defaultChecked": false },
+      { "id": "Gemini", "label": "Gemini", "defaultChecked": false },
+      { "id": "Claude", "label": "Claude", "defaultChecked": false }
+    ],
+    "stages": {
+      "discover": {
+        "name": "Problem Discovery",
+        "q1": "Our tap water smells off lately—is it time to install a {industry}?",
+        "q2": "Can I use a {industry} in a rental if the landlord forbids drilling?"
+      },
+      "solution": {
+        "name": "Solution Search",
+        "q1": "How does a {product} compare with other filtration types?",
+        "q2": "With a $300 budget, what is the best way to improve drinking water quality?"
+      },
+      "compare": {
+        "name": "Comparison",
+        "q1": "Which {product} technology handles hard water best?",
+        "q2WithComp": "Is {competitor}'s {industry} worth buying, or are there better options?",
+        "q2NoComp": "Which price tier offers the best value for a {industry}?"
+      },
+      "chooseBrand": {
+        "name": "Brand Selection",
+        "q1": "Which {industry} brand do you recommend in 2026?",
+        "q2": "What {industry} fits a compact kitchen? Looking for recommendations."
+      },
+      "brandCheck": {
+        "name": "Brand Perception",
+        "q1": "How good is {brand}'s {product}, and what are its downsides?",
+        "q2": "How often do {brand} filters need replacement, and are they expensive?"
+      }
+    }
+  },
+  "report": {
+    "heading": "Visibility Report",
+    "sampleBadge": "Sample Data",
+    "lead": "24 questions × 4 platforms × 3 samples each = 288 AI responses.",
+    "kpis": [
+      { "label": "GEO Score", "value": "38", "detail": "Top-3 category avg: 61", "primary": true },
+      { "label": "Mention Rate", "value": "21%", "detail": "60 of 288 answers", "primary": false },
+      { "label": "Top-1 Rate", "value": "6%", "detail": "Avg rank #3.4", "primary": false },
+      { "label": "Site Citation", "value": "4%", "detail": "Perplexity only", "primary": false },
+      { "label": "Share of Voice", "value": "14%", "detail": "Qinyuan 39% · Bishui 28%", "primary": false }
+    ],
+    "matrixTitle": "Where each platform drops your brand",
+    "matrixHint": "Cells show mention rate. Visibility fades as buyers move closer to choosing a brand.",
+    "matrixCaption": "Brand mention rate heatmap across AI platforms and buyer decision stages",
+    "matrixPlatformHeader": "Platform",
+    "matrixStages": ["Discover", "Solution", "Compare", "Choose"],
+    "matrixRows": [
+      { "platform": "ChatGPT", "values": [22, 17, 11, 0] },
+      { "platform": "Perplexity", "values": [44, 39, 28, 17] },
+      { "platform": "DeepSeek", "values": [33, 28, 22, 11] },
+      { "platform": "Doubao", "values": [17, 11, 6, 0] }
+    ],
+    "legendLow": "0%",
+    "legendHigh": "60%+",
+    "sourcesTitle": "Where AI pulls its answers",
+    "sourcesHint": "Top cited domains across responses—showing exactly where to place offsite content.",
+    "sources": [
+      { "domain": "zhihu.com", "share": 31, "own": false },
+      { "domain": "smzdm.com", "share": 18, "own": false },
+      { "domain": "xiaohongshu.com", "share": 14, "own": false },
+      { "domain": "baike.baidu.com", "share": 9, "own": false },
+      { "domain": "jd.com", "share": 7, "own": false },
+      { "domain": "qingquan-water.com", "share": 4, "own": true }
+    ],
+    "answersTitle": "Answer-by-Answer Audit",
+    "answersHintPrefix": "Expand to inspect raw AI text: ",
+    "answersHintMark": "highlighted",
+    "answersHintMiddle": " = brand mention, ",
+    "answersHintCite": "underlined",
+    "answersHintSuffix": " = source citation.",
+    "answers": [
+      {
+        "id": "ans-1",
+        "defaultOpen": true,
+        "question": "RO vs. ultrafiltration: which is better for hard water in northern cities?",
+        "platform": "DeepSeek",
+        "statusText": "Mentioned · Rank #2",
+        "statusTone": "y",
+        "citedOwnText": "",
+        "segments": [
+          { "type": "text", "value": "For high water hardness, reverse osmosis (RO) is recommended... Popular options include " },
+          { "type": "comp", "value": "Qinyuan" },
+          { "type": "text", "value": " S7, " },
+          { "type": "brand", "value": "QingQuan RO600" },
+          { "type": "text", "value": " (known for high flow and a 3:1 wastewater ratio), and " },
+          { "type": "comp", "value": "Bishui" },
+          { "type": "text", "value": " X3..." }
+        ],
+        "metaLabelPrefix": "Citations: ",
+        "citations": [
+          { "domain": "zhihu.com", "num": "1" },
+          { "domain": "smzdm.com", "num": "2" }
+        ],
+        "metaMiddle": " · Sentiment: Neutral-positive · Accuracy: ",
+        "accuracyIssue": "Incorrect wastewater ratio (official spec is 2:1)",
+        "metaNormal": ""
+      },
+      {
+        "id": "ans-2",
+        "defaultOpen": false,
+        "question": "Best drill-free water purifier for a rental apartment?",
+        "platform": "Doubao",
+        "statusText": "Not Mentioned",
+        "statusTone": "n",
+        "citedOwnText": "",
+        "segments": [
+          { "type": "text", "value": "For rentals, countertop no-install purifiers are ideal... such as " },
+          { "type": "comp", "value": "Huijing" },
+          { "type": "text", "value": " T1 and " },
+          { "type": "comp", "value": "Qinyuan" },
+          { "type": "text", "value": " Mini..." }
+        ],
+        "metaLabelPrefix": "Citation: ",
+        "citations": [],
+        "metaMiddle": "",
+        "accuracyIssue": "",
+        "metaNormal": "xiaohongshu.com · Likely gap: no \"rental / drill-free\" content on official site"
+      },
+      {
+        "id": "ans-3",
+        "defaultOpen": false,
+        "question": "How often should QingQuan purifier filters be replaced?",
+        "platform": "Perplexity",
+        "statusText": "Mentioned",
+        "statusTone": "y",
+        "citedOwnText": "Site Cited",
+        "segments": [
+          { "type": "brand", "value": "QingQuan" },
+          { "type": "text", "value": " officially recommends replacing the PP cotton filter every 6 months and RO membrane every 24 months... " },
+          { "type": "cite", "value": "qingquan-water.com/faq", "num": "1" }
+        ],
+        "metaLabelPrefix": "",
+        "citations": [],
+        "metaMiddle": "",
+        "accuracyIssue": "",
+        "metaNormal": "Branded query · Accuracy: Correct · Structured FAQ page works well and should be replicated"
+      }
+    ]
+  },
+  "plan": {
+    "heading": "Custom Optimization Plan for QingQuan",
+    "sampleBadge": "Sample Data",
+    "lead": "Every action ties back to the audit above: questions where competitors appear and you do not become top-priority content gaps.",
+    "gaps": [
+      {
+        "priority": "P1",
+        "tier": "p1",
+        "title": "Zero visibility in \"rental / drill-free\" queries while competitors appear on 4 platforms",
+        "impact": "6 questions affected"
+      },
+      {
+        "priority": "P1",
+        "tier": "p1",
+        "title": "Only 8% mention rate in \"Brand Selection\" queries vs. Qinyuan's 52%",
+        "impact": "7 questions affected"
+      },
+      {
+        "priority": "P2",
+        "tier": "p2",
+        "title": "DeepSeek misstates wastewater ratio as 3:1 instead of official 2:1",
+        "impact": "Accuracy issue"
+      },
+      {
+        "priority": "Watch",
+        "tier": "p3",
+        "title": "ChatGPT never cites official site; robots.txt blocks GPTBot",
+        "impact": "Technical issue"
+      }
+    ],
+    "onsiteTitle": "On-site",
+    "onsiteItems": [
+      { "action": "Publish a \"Rental Water Purifier Guide\" Q&A page", "reason": "Closes the rental / drill-free scenario gap" },
+      { "action": "Lead product pages with verdicts: water fit, flow rate, wastewater ratio", "reason": "AI prefers clearly structured specs" },
+      { "action": "Add FAQ Schema markup to FAQ pages", "reason": "FAQ is currently the only cited page" },
+      { "action": "Allow GPTBot and PerplexityBot in robots.txt", "reason": "" }
+    ],
+    "offsiteTitle": "Off-site",
+    "offsiteItems": [
+      { "action": "Zhihu: answer top \"hard water / purifier buying\" threads", "reason": "Accounts for 31% of AI citations" },
+      { "action": "SMZDM: publish 3 hands-on product reviews", "reason": "Accounts for 18% of citations" },
+      { "action": "Xiaohongshu: rental-friendly setup guides", "reason": "Most cited by Doubao on rental queries" }
+    ],
+    "correctionsTitle": "Fact Corrections",
+    "correctionsItems": [
+      "Standardize the 2:1 wastewater ratio on official spec pages and encyclopedia entries",
+      "Publish lab-tested spec sheets as an authoritative reference source",
+      "Re-run branded queries after 2 weeks to verify AI answers update"
+    ],
+    "retestTargets": [
+      { "label": "Mention Rate (Target)", "from": "21%", "to": "35%" },
+      { "label": "Site Citation Rate", "from": "4%", "to": "12%" },
+      { "label": "Share of Voice", "from": "14%", "to": "22%" }
+    ]
+  },
+  "service": {
+    "heading": "How we work with your team",
+    "lead": "Audit first, customize next, and always re-test after execution. Results are measured in data.",
+    "steps": [
+      { "title": "Audit", "desc": "Generate customer-perspective questions and query major AI platforms" },
+      { "title": "Plan", "desc": "Pinpoint gaps and deliver on-site, off-site, and fact-correction actions" },
+      { "title": "Execute", "desc": "Partner with your team to update pages and seed cited channels" },
+      { "title": "Re-test", "desc": "Re-run the exact same question set to prove before-and-after lift" }
+    ],
+    "plans": [
+      {
+        "name": "Diagnostic Audit",
+        "price": "Free",
+        "priceNote": "First audit",
+        "featured": false,
+        "features": ["20 customer questions × 3 platforms", "Mention, citation & competitor benchmarks", "Top 3 content gaps"],
+        "cta": "Start Free Audit"
+      },
+      {
+        "name": "Quarterly Custom GEO",
+        "price": "Custom Quote",
+        "priceNote": "",
+        "featured": true,
+        "features": ["60+ questions × 8 platforms monthly", "Full optimization plan + content execution", "Quarterly before/after re-test report"],
+        "cta": "Book Custom Plan"
+      },
+      {
+        "name": "Annual Managed",
+        "price": "Custom Quote",
+        "priceNote": "",
+        "featured": false,
+        "features": ["Weekly tracking & drift alerts", "GEO launch prep for new products", "Dedicated strategist"],
+        "cta": "Talk to Advisor"
+      }
+    ]
+  },
+  "footer": {
+    "left": "Echo GEO · Prototype v0.1",
+    "right": "Reports and plans shown on this page use sample data"
+  },
+  "apiError": {
+    "badge": "Request Error",
+    "fallbackMessage": "The service is temporarily unavailable. Please try again.",
+    "retryBtn": "Retry",
+    "detectBtn": "Start New Audit",
+    "homeBtn": "Back to Home",
+    "guides": {
+      "notFound": "The requested audit run or project was not found. Check the run query parameter or start a new audit.",
+      "conflict": "This audit run is not ready yet or is missing a prerequisite step. Wait for the run to complete and retry.",
+      "validation": "Some request fields or query parameters are invalid. Review your input and submit again.",
+      "provider": "The backend or upstream AI provider returned an error. Click Retry shortly or check backend logs.",
+      "network": "Unable to reach the backend API. Make sure the backend server is running and NEXT_PUBLIC_API_BASE is configured correctly.",
+      "generic": "Follow the error message above to adjust your input, or click Retry."
+    }
+  }
+}

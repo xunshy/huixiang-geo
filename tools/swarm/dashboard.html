@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swarm 看板 · 回响 GEO</title>
+<style>
+:root{--paper:#F6F7F4;--ink:#16213A;--slate:#5A6377;--rule:#D7DBE2;--marker:#FFE45C;--cite:#0E7A6B;--absent:#C2410C;--card:#fff;
+  --codex:#16213A;--antigravity:#3B5BDB;--claude:#0E7A6B;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.6 var(--sans)}
+.wrap{max-width:1280px;margin:0 auto;padding:20px}
+header{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+h1{font-size:22px;margin:0}
+h2{font-size:15px;margin:0 0 10px}
+.meta{color:var(--slate);font-size:13px}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--slate);margin-left:auto}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--cite)}
+.live.off i{background:var(--absent)}
+@media (prefers-reduced-motion:no-preference){.live:not(.off) i{animation:p 1.6s infinite}@keyframes p{50%{opacity:.3}}}
+
+.lanes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px}
+@media(max-width:900px){.lanes{grid-template-columns:1fr}}
+.lane{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:14px 16px;border-top:4px solid var(--c)}
+.lane-h{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.lane-h b{font-size:15px}
+.lane-h .n{margin-left:auto;font-size:12px;color:var(--slate)}
+.lane-h .mail{font-size:12px;background:var(--marker);border-radius:999px;padding:0 8px}
+.empty{color:var(--slate);font-size:13px;padding:10px 0}
+.sess{border:1px solid var(--rule);border-radius:10px;padding:10px 12px;margin-top:8px}
+.sess.stale{border-style:dashed;border-color:var(--absent)}
+.sess .top{display:flex;gap:8px;align-items:baseline}
+.sess .tid{font-weight:700}
+.sess .st{margin-left:auto;font-size:12px;color:var(--cite);white-space:nowrap}
+.sess.stale .st{color:var(--absent)}
+.sess .note{font-size:13px;color:#2b3550;margin:4px 0 6px}
+.bar{height:6px;background:#EEF0F3;border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--c);transition:width .4s}
+.sess .foot{display:flex;justify-content:space-between;font-size:12px;color:var(--slate);margin-top:6px;gap:8px}
+
+.grid{display:grid;grid-template-columns:2fr 1fr;gap:16px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:14px 16px}
+.board{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:640px){.board{grid-template-columns:1fr 1fr}}
+.col h3{font-size:13px;font-weight:500;color:var(--slate);margin:0 0 6px;display:flex;justify-content:space-between}
+.task{border:1px solid var(--rule);border-left:3px solid var(--c);border-radius:8px;padding:6px 8px;margin-bottom:6px;font-size:13px}
+.task b{margin-right:4px}
+.task small{display:block;color:var(--slate);font-size:12px}
+.task.blocked{opacity:.55}
+.feed{list-style:none;margin:0;padding:0;max-height:520px;overflow:auto}
+.feed li{border-top:1px solid var(--rule);padding:7px 0;font-size:13px}
+.feed li:first-child{border-top:0}
+.feed .who{font-weight:500;color:var(--c)}
+.feed .t{color:var(--slate);font-size:12px;float:right}
+.err{color:var(--absent);font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Swarm 看板</h1>
+    <span class="meta" id="proj">回响 GEO</span>
+    <span class="live" id="live"><i></i><span id="live-t">连接中</span></span>
+  </header>
+
+  <section class="lanes" id="lanes" aria-label="运行中的会话"></section>
+
+  <div class="grid">
+    <section class="panel">
+      <h2>任务板</h2>
+      <div class="board" id="board"></div>
+    </section>
+    <section class="panel">
+      <h2>动态</h2>
+      <ul class="feed" id="feed"></ul>
+    </section>
+  </div>
+</div>
+<script>
+const COLORS = {codex:'var(--codex)', antigravity:'var(--antigravity)', claude:'var(--claude)'};
+const COLS = [['in_progress','进行中'],['review','待评审'],['todo','待办'],['done','完成']];
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function render(d){
+  document.getElementById('proj').textContent = d.project;
+  const byAgent = {};
+  for (const s of d.sessions) if (s.state==='running'||s.state==='stale') (byAgent[s.agent] ??= []).push(s);
+  document.getElementById('lanes').innerHTML = Object.entries(d.agents).map(([k,name]) => {
+    const list = byAgent[k] || [];
+    const mail = d.inbox[k] ? `<span class="mail">${d.inbox[k]} 条未读</span>` : '';
+    return `<div class="lane" style="--c:${COLORS[k]}">
+      <div class="lane-h"><b>${esc(name)}</b>${mail}<span class="n">${list.length} 个会话运行中</span></div>
+      ${list.length ? list.map(s => `
+        <div class="sess ${s.state}">
+          <div class="top"><span class="tid">${esc(s.task)}</span><span>${esc(s.title)}</span>
+            <span class="st">${s.state==='stale'?'失联':'运行中'}</span></div>
+          <div class="note">${esc(s.note)}</div>
+          <div class="bar"><i style="width:${s.progress}%"></i></div>
+          <div class="foot"><span>${esc(s.tool)} · ${esc(s.id)}</span><span>${s.progress}% · ${esc(s.last_beat_ago)}</span></div>
+        </div>`).join('') : '<div class="empty">空闲</div>'}
+    </div>`;
+  }).join('');
+
+  const done = new Set(d.tasks.filter(t=>t.status==='done').map(t=>t.id));
+  document.getElementById('board').innerHTML = COLS.map(([st,label]) => {
+    const ts = d.tasks.filter(t=>t.status===st);
+    return `<div class="col"><h3>${label}<span>${ts.length}</span></h3>${ts.map(t => {
+      const wait = t.deps.filter(x=>!done.has(x));
+      const blocked = st==='todo' && wait.length;
+      return `<div class="task ${blocked?'blocked':''}" style="--c:${COLORS[t.owner]}"><b>${esc(t.id)}</b>${esc(t.title)}
+        <small>${esc(d.agents[t.owner])}${blocked?' · 等待 '+wait.join(','):''}${t.note && st!=='todo' ? ' · '+esc(t.note):''}</small></div>`;
+    }).join('')}</div>`;
+  }).join('');
+
+  const KIND = {init:'初始化',claim:'认领',beat:'进展',done:'提交评审',release:'放弃',approve:'评审通过',reject:'打回',msg:'消息'};
+  document.getElementById('feed').innerHTML = d.events.map(e => `
+    <li style="--c:${COLORS[e.agent]||'var(--slate)'}"><span class="t">${esc(e.ago)}</span>
+      <span class="who">${esc(e.agent_name||'系统')}</span> ${KIND[e.kind]||e.kind}${e.task?' '+esc(e.task):''}${e.to?' → '+esc(d.agents[e.to]):''}
+      <div>${esc(e.text)}</div></li>`).join('') || '<li class="empty">暂无动态</li>';
+}
+
+async function tick(){
+  const live = document.getElementById('live'), lt = document.getElementById('live-t');
+  try{
+    const r = await fetch('/api/state', {cache:'no-store'});
+    render(await r.json());
+    live.classList.remove('off'); lt.textContent = '实时 · ' + new Date().toLocaleTimeString('zh-CN');
+  }catch(e){ live.classList.add('off'); lt.textContent = '看板服务未连接，请运行 .\\swarm.cmd serve'; }
+}
+tick(); setInterval(tick, 3000);
+</script>
+</body>
+</html>
