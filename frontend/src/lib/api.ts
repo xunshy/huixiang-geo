@@ -1,6 +1,8 @@
 import type { ApiError } from "@/types/geo";
 
-const RAW_API_BASE = (process.env.NEXT_PUBLIC_API_BASE ?? "")
+const RAW_API_BASE = (process.env.NEXT_PUBLIC_PAGES_EXPORT === "1"
+  ? ""
+  : (process.env.NEXT_PUBLIC_API_BASE ?? ""))
   .trim()
   .replace(/\/+$/, "");
 

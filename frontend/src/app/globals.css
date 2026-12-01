@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap");
 @import "tailwindcss";
 
 :root {
@@ -11,8 +12,8 @@
   --absent: #c2410c;
   --card: #ffffff;
   --verdict: #fafbf9;
-  --serif: var(--font-noto-serif-sc), "Noto Serif SC", "Songti SC", "SimSun", serif;
-  --sans: var(--font-noto-sans-sc), "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --serif: "Noto Serif SC", "Songti SC", "SimSun", serif;
+  --sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
 }
 
 @theme inline {

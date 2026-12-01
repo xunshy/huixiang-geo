@@ -1,11 +1,12 @@
 "use client";
 
-import React, { createContext, useCallback, useContext, useState } from "react";
+import React, { createContext, useCallback, useContext, useEffect, useState } from "react";
 import { NextIntlClientProvider } from "next-intl";
 import {
   LOCALE_COOKIE,
   Locale,
   messagesMap,
+  normalizeLocale,
 } from "@/i18n/config";
 
 interface LocaleContextValue {
@@ -30,7 +31,22 @@ export function I18nProvider({
   initialLocale: Locale;
   children: React.ReactNode;
 }) {
-  const [locale, setLocaleState] = useState<Locale>(initialLocale);
+  const [locale, setLocaleState] = useState<Locale | undefined>(undefined);
+
+  useEffect(() => {
+    if (process.env.NEXT_PUBLIC_PAGES_EXPORT !== "1") return;
+    const cookie = document.cookie
+      .split("; ")
+      .find((entry) => entry.startsWith(`${LOCALE_COOKIE}=`));
+    const savedLocale = normalizeLocale(cookie?.slice(LOCALE_COOKIE.length + 1));
+    // Restore the saved language after hydrating the statically rendered page.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setLocaleState(savedLocale);
+    document.documentElement.lang = savedLocale === "zh" ? "zh-CN" : "en";
+    if (savedLocale !== initialLocale) {
+      document.title = messagesMap[savedLocale].meta.title;
+    }
+  }, [initialLocale]);
 
   const setLocale = useCallback((next: Locale) => {
     setLocaleState(next);
@@ -42,10 +58,10 @@ export function I18nProvider({
   }, []);
 
   return (
-    <LocaleContext.Provider value={{ locale, setLocale }}>
+    <LocaleContext.Provider value={{ locale: locale ?? initialLocale, setLocale }}>
       <NextIntlClientProvider
-        locale={locale}
-        messages={messagesMap[locale]}
+        locale={locale ?? initialLocale}
+        messages={messagesMap[locale ?? initialLocale]}
         timeZone="Asia/Shanghai"
       >
         {children}

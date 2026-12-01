@@ -1,12 +1,17 @@
-import { ReportClient } from "@/components/report/ReportClient";
+import { Suspense } from "react";
+import { DEFAULT_LOCALE, messagesMap } from "@/i18n/config";
+import { ReportFromQuery } from "./ReportFromQuery";
 
-interface ReportPageProps {
-  searchParams?: Promise<{ run?: string; runId?: string }>;
-}
-
-export default async function ReportPage({ searchParams }: ReportPageProps) {
-  const params = searchParams ? await searchParams : undefined;
-  const runId = params?.run?.trim() || params?.runId?.trim() || "";
-
-  return <ReportClient runId={runId} />;
+export default function ReportPage() {
+  return (
+    <Suspense
+      fallback={
+        <p className="wrap py-14" role="status">
+          {messagesMap[DEFAULT_LOCALE].reportPage.states.loading}
+        </p>
+      }
+    >
+      <ReportFromQuery />
+    </Suspense>
+  );
 }

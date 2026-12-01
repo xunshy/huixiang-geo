@@ -13,3 +13,4 @@
 | 2026-11-26 | api-contract 新增 6.5 `POST /api/bookings` | A4 评审发现预约无后端，C8 实现 |
 | 2026-11-26 | 报告引用率：不支持引用的平台返回 null，并列入 `meta.citation_unsupported_platforms` | kimi、qwen、deepseek 无结构化引用 |
 | 2026-11-26 | GEO 综合分：排名、情感、准确度三项乘以整体提及率 | 防止低曝光品牌分数虚高（C5 评审） |
+| 2026-11-30 | C12 公网 GitHub Pages 部署请求（Codex） | 为 frontend 增加静态导出模式、兼容仓库子路径和在线示例入口，生成文件发布到 gh-pages；现有 Next.js 服务端模式继续支持独立后端 |

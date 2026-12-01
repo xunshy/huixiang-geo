@@ -1,13 +1,20 @@
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
+import { Suspense } from "react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { PlanPageClient } from "@/components/plan/PlanPageClient";
-import { LOCALE_COOKIE, messagesMap, normalizeLocale } from "@/i18n/config";
+import {
+  DEFAULT_LOCALE,
+  LOCALE_COOKIE,
+  messagesMap,
+  normalizeLocale,
+} from "@/i18n/config";
+import { PlanFromQuery } from "./PlanFromQuery";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const cookieStore = await cookies();
-  const locale = normalizeLocale(cookieStore.get(LOCALE_COOKIE)?.value);
+  const locale = process.env.NEXT_PUBLIC_PAGES_EXPORT === "1"
+    ? DEFAULT_LOCALE
+    : normalizeLocale((await cookies()).get(LOCALE_COOKIE)?.value);
   const meta = messagesMap[locale].planPage.meta;
   return {
     title: meta.title,
@@ -15,30 +22,20 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-interface PlanPageProps {
-  searchParams?: Promise<{
-    run?: string;
-    runId?: string;
-    before?: string;
-    after?: string;
-  }>;
-}
-
-export default async function PlanPage({ searchParams }: PlanPageProps) {
-  const params = searchParams ? await searchParams : undefined;
-  const runId = params?.run?.trim() || params?.runId?.trim() || "";
-  const beforeRunId = params?.before?.trim() || "";
-  const afterRunId = params?.after?.trim() || "";
-
+export default function PlanPage() {
   return (
     <>
       <Header />
       <main>
-        <PlanPageClient
-          runId={runId}
-          beforeRunId={beforeRunId}
-          afterRunId={afterRunId}
-        />
+        <Suspense
+          fallback={
+            <p className="wrap py-14" role="status">
+              {messagesMap[DEFAULT_LOCALE].planPage.states.loading}
+            </p>
+          }
+        >
+          <PlanFromQuery />
+        </Suspense>
       </main>
       <Footer />
     </>

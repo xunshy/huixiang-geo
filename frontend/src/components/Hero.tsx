@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { useLocaleSwitcher } from "@/components/I18nProvider";
@@ -12,6 +13,7 @@ interface AnswerBullet {
 export function Hero() {
   const t = useTranslations("hero");
   const { locale } = useLocaleSwitcher();
+  const pagesExport = process.env.NEXT_PUBLIC_PAGES_EXPORT === "1";
 
   const introText = t("answerIntro");
   const answerItems = t.raw("answerItems") as AnswerBullet[];
@@ -122,12 +124,12 @@ export function Hero() {
           </h1>
           <p className="max-w-[36em] text-slate">{t("lead")}</p>
           <div className="flex flex-wrap gap-3">
-            <a className="btn" href="#detect">
+            <Link className="btn" href={pagesExport ? "/detect" : "#detect"}>
               {t("ctaPrimary")}
-            </a>
-            <a className="btn ghost" href="#report">
+            </Link>
+            <Link className="btn ghost" href={pagesExport ? "/report" : "#report"}>
               {t("ctaSecondary")}
-            </a>
+            </Link>
           </div>
           <p className="text-[14px] text-slate">{t("proof")}</p>
         </div>

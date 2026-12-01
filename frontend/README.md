@@ -29,6 +29,19 @@ To learn more about Next.js, take a look at the following resources:
 
 You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
+## 发布 GitHub Pages
+
+站点使用 `gh-pages` 分支根目录发布。构建时打开示例模式：
+
+```powershell
+$env:NEXT_PUBLIC_PAGES_EXPORT = '1'
+npm run build
+```
+
+构建结果位于 `out/`。将其中的内容和空的 `.nojekyll` 文件发布到 `gh-pages` 分支根目录。默认路径为 `/huixiang-geo`，部署到其他子路径时可设置 `NEXT_PUBLIC_PAGES_BASE_PATH`。
+
+Pages 导出提供检测、报告和方案的示例流程。真实检测、PDF 导出和预约入库由 FastAPI 服务提供。Pages 构建会关闭 API 连接。
+
 ## Deploy on Vercel
 
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.

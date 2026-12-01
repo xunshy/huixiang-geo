@@ -12,9 +12,10 @@ export function Header() {
   const pathname = usePathname();
   const isHome = pathname === "/";
 
-  const detectHref = isHome ? "#detect" : "/detect";
-  const reportHref = isHome ? "#report" : "/report";
-  const planHref = isHome ? "#plan" : "/plan";
+  const showPreviews = isHome && process.env.NEXT_PUBLIC_PAGES_EXPORT !== "1";
+  const detectHref = showPreviews ? "#detect" : "/detect";
+  const reportHref = showPreviews ? "#report" : "/report";
+  const planHref = showPreviews ? "#plan" : "/plan";
   const serviceHref = isHome ? "#service" : "/#service";
 
   return (
