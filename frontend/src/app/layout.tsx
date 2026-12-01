@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import "./globals.css";
 import { I18nProvider } from "@/components/I18nProvider";
+import { ClickEffects } from "@/components/ClickEffects";
 import {
   DEFAULT_LOCALE,
   LOCALE_COOKIE,
@@ -34,6 +35,7 @@ export default async function RootLayout({
   return (
     <html lang={locale === "zh" ? "zh-CN" : "en"}>
       <body>
+        <ClickEffects />
         <I18nProvider initialLocale={locale}>{children}</I18nProvider>
       </body>
     </html>

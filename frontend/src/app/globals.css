@@ -161,11 +161,143 @@ sup.c {
   color: #ffffff;
   cursor: pointer;
   text-decoration: none;
-  transition: background-color 0.15s ease;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    background-color 0.15s ease,
+    box-shadow 0.2s ease,
+    transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .btn:hover {
   background: var(--cite-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px -8px rgba(14, 122, 107, 0.55);
+}
+
+.btn:active {
+  transform: translateY(0) scale(0.97);
+  box-shadow: 0 1px 3px -1px rgba(14, 122, 107, 0.45);
+  transition-duration: 0.06s;
+}
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.65;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Loading state: <button class="btn" aria-busy="true"> shows a spinner */
+.btn[aria-busy="true"]::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  animation: spin 0.7s linear infinite;
+}
+
+/* Generic press feedback for every other clickable control */
+button:not(.btn):not(:disabled),
+[role="tab"],
+.tap {
+  transition:
+    color 0.15s ease,
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    transform 0.15s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+button:not(.btn):not(:disabled):active,
+[role="tab"]:active,
+.tap:active {
+  transform: scale(0.96);
+  transition-duration: 0.06s;
+}
+
+/* Ink ripple injected by <ClickEffects /> */
+.has-ripple {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.ripple {
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.22;
+  pointer-events: none;
+  transform: scale(0);
+  animation: ripple 0.55s ease-out forwards;
+}
+
+.btn:not(.ghost) .ripple {
+  background: #ffffff;
+  opacity: 0.35;
+}
+
+@keyframes ripple {
+  to {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Maintenance notice */
+.maint-ping {
+  animation: ping 1.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes ping {
+  75%,
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+.maint-banner {
+  animation: slide-in 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.maint-overlay {
+  animation: fade-in 0.18s ease-out both;
+}
+
+.maint-dialog {
+  animation: pop-in 0.28s cubic-bezier(0.2, 0.9, 0.25, 1.15) both;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
 }
 
 .btn.ghost {
@@ -216,7 +348,21 @@ sup.c {
   }
   .reveal,
   .hl,
-  .btn {
+  .btn,
+  button,
+  .tap {
     transition: none;
+  }
+  .btn:hover,
+  .btn:active,
+  button:active,
+  .tap:active {
+    transform: none;
+  }
+  .maint-ping,
+  .maint-banner,
+  .maint-overlay,
+  .maint-dialog {
+    animation: none;
   }
 }

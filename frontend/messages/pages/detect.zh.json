@@ -5,6 +5,7 @@
     "subtitle": "从官网分析品牌画像，生成真实用户会问的 5 阶段问题，向主流 AI 平台发起采样检测。",
     "mockBadge": "示例数据 · Mock 模式",
     "liveBadge": "实时接口模式",
+    "maintenanceBadge": "AI 检测维护中",
     "dismissError": "关闭提示",
     "errorFallback": "请求未成功，请检查输入或稍后重试。",
     "errorGuide": "请根据上方错误提示修改输入后重试，或检查后端服务是否正常运行。",
@@ -18,6 +19,19 @@
       { "step": 4, "short": "选择平台", "desc": "配置平台与采样预估" },
       { "step": 5, "short": "检测进度", "desc": "实时执行与结果入口" }
     ]
+  },
+  "maintenance": {
+    "badge": "维护中",
+    "bannerTitle": "AI 检测服务维护中",
+    "bannerBody": "在线演示版暂未接入 AI 平台，表单可以先填写体验，提交后不会发起真实检测。",
+    "sampleLink": "先看示例报告",
+    "dialogTitle": "AI 检测暂时无法使用",
+    "dialogBody": "我们正在维护 AI 平台接入与额度配置。为保证结果都来自真实回答，维护期间不提供在线检测，也不会用模拟数据替代。",
+    "dialogPoint1": "示例报告与行动方案可以正常浏览",
+    "dialogPoint2": "需要为你的品牌做检测，可在行动方案页预约人工诊断",
+    "sampleBtn": "查看示例报告",
+    "planBtn": "看行动方案",
+    "closeBtn": "知道了"
   },
   "projectStep": {
     "heading": "第 1 步：告诉我们你的品牌信息",

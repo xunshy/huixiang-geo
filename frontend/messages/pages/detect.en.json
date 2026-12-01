@@ -5,6 +5,7 @@
     "subtitle": "Extract a brand profile from your website, generate 5-stage user questions, and sample leading AI platforms.",
     "mockBadge": "Sample Data · Mock Mode",
     "liveBadge": "Live API Mode",
+    "maintenanceBadge": "AI Under Maintenance",
     "dismissError": "Dismiss",
     "errorFallback": "Request failed. Please review your input and try again.",
     "errorGuide": "Follow the message above to adjust your input, or verify the backend server is running.",
@@ -18,6 +19,19 @@
       { "step": 4, "short": "Platforms", "desc": "Select & estimate calls" },
       { "step": 5, "short": "Progress", "desc": "Run & monitor progress" }
     ]
+  },
+  "maintenance": {
+    "badge": "Maintenance",
+    "bannerTitle": "AI detection is under maintenance",
+    "bannerBody": "This online demo is not connected to AI platforms yet. You can try the form, but submitting will not start a real run.",
+    "sampleLink": "See a sample report",
+    "dialogTitle": "AI detection is temporarily unavailable",
+    "dialogBody": "We are maintaining AI platform access and usage limits. Every result must come from real answers, so online runs are paused and never replaced with mock data.",
+    "dialogPoint1": "Sample report and action plan remain available",
+    "dialogPoint2": "Need a run for your brand? Book a manual diagnosis from the plan page",
+    "sampleBtn": "View sample report",
+    "planBtn": "See action plan",
+    "closeBtn": "Got it"
   },
   "projectStep": {
     "heading": "Step 1: Tell us about your brand",

@@ -1,4 +1,30 @@
-import { copyFile, readdir, writeFile } from "node:fs/promises";
+import { copyFile, readFile, readdir, writeFile } from "node:fs/promises";
+
+// Anything shipped to GitHub Pages is public. Fail the build if a provider key leaked in.
+const KEY_PATTERNS = [
+  /\bsk-(?:proj-|ant-)?[A-Za-z0-9_-]{20,}/, // OpenAI / Anthropic / DeepSeek / Moonshot style
+  /\bpplx-[A-Za-z0-9]{20,}/, // Perplexity
+  /\bAIza[0-9A-Za-z_-]{30,}/, // Google / Gemini
+];
+
+async function assertNoSecrets(dir) {
+  const files = await readdir(dir, { recursive: true, withFileTypes: true });
+  const hits = [];
+  for (const f of files) {
+    if (!f.isFile() || !/\.(js|html|txt|json|map)$/.test(f.name)) continue;
+    const path = join(f.parentPath ?? f.path, f.name);
+    const text = await readFile(path, "utf8");
+    for (const re of KEY_PATTERNS) {
+      const m = text.match(re);
+      if (m) hits.push(`${relative(dir, path)}: ${m[0].slice(0, 8)}…`);
+    }
+  }
+  if (hits.length) {
+    console.error("✖ Possible API keys found in the static export:\n  " + hits.join("\n  "));
+    console.error("  Keys belong on the backend only — never in NEXT_PUBLIC_* variables.");
+    process.exit(1);
+  }
+}
 import { join, relative, sep } from "node:path";
 
 if (process.env.NEXT_PUBLIC_PAGES_EXPORT === "1") {
@@ -18,4 +44,5 @@ if (process.env.NEXT_PUBLIC_PAGES_EXPORT === "1") {
     await copyFile(source, join(routeDirectory, segment));
   }
   await writeFile(join(output, ".nojekyll"), "");
+  await assertNoSecrets(output);
 }

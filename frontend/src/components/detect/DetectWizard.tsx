@@ -5,7 +5,9 @@ import { useCallback, useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import { useLocaleSwitcher } from "@/components/I18nProvider";
 import { ApiRequestError } from "@/lib/api";
+import { AI_MAINTENANCE, isMaintenanceError } from "@/lib/aiStatus";
 import { saveRunContext } from "@/lib/runContextCache";
+import { MaintenanceBanner, MaintenanceDialog } from "@/components/MaintenanceNotice";
 import {
   DEFAULT_PROJECT_DRAFT_EN,
   DEFAULT_PROJECT_DRAFT_ZH,
@@ -84,6 +86,17 @@ export function DetectWizard() {
   const [regenerating, setRegenerating] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [canManualProfile, setCanManualProfile] = useState(false);
+  const [maintenanceOpen, setMaintenanceOpen] = useState(false);
+  const closeMaintenance = useCallback(() => setMaintenanceOpen(false), []);
+
+  /** Route maintenance-type failures to the dialog instead of the red error banner. */
+  const reportError = (err: unknown, fallback: string) => {
+    if (isMaintenanceError(err)) {
+      setMaintenanceOpen(true);
+      return;
+    }
+    setErrorMsg(err instanceof Error && err.message ? err.message : fallback);
+  };
 
   const buildFallbackProfile = useCallback((p: Project): BrandProfile => {
     const brand = p.aliases[0] || p.industry;
@@ -142,6 +155,10 @@ export function DetectWizard() {
   const handleCreateProject = async (draft: ProjectFormDraft) => {
     setErrorMsg(null);
     setCanManualProfile(false);
+    if (AI_MAINTENANCE) {
+      setMaintenanceOpen(true);
+      return;
+    }
     setLoading(true);
     let createdProject: Project | null = project;
     try {
@@ -163,6 +180,10 @@ export function DetectWizard() {
       setProfile(generatedProfile);
       advanceTo(2);
     } catch (err: unknown) {
+      if (isMaintenanceError(err)) {
+        setMaintenanceOpen(true);
+        return;
+      }
       if (createdProject) {
         setCanManualProfile(true);
       }
@@ -194,9 +215,7 @@ export function DetectWizard() {
       const nextProfile = await client.generateProfile(project.id, project);
       setProfile(nextProfile);
     } catch (err: unknown) {
-      setErrorMsg(
-        err instanceof Error ? err.message : "Failed to regenerate profile"
-      );
+      reportError(err, "Failed to regenerate profile");
     } finally {
       setRegenerating(false);
     }
@@ -219,9 +238,7 @@ export function DetectWizard() {
       setQuestions(generatedQuestions);
       advanceTo(3);
     } catch (err: unknown) {
-      setErrorMsg(
-        err instanceof Error ? err.message : "Failed to generate questions"
-      );
+      reportError(err, "Failed to generate questions");
     } finally {
       setLoading(false);
     }
@@ -239,9 +256,7 @@ export function DetectWizard() {
       );
       setQuestions(nextQuestions);
     } catch (err: unknown) {
-      setErrorMsg(
-        err instanceof Error ? err.message : "Failed to regenerate questions"
-      );
+      reportError(err, "Failed to regenerate questions");
     } finally {
       setRegenerating(false);
     }
@@ -301,7 +316,7 @@ export function DetectWizard() {
       });
       advanceTo(5);
     } catch (err: unknown) {
-      setErrorMsg(err instanceof Error ? err.message : "Failed to start run");
+      reportError(err, "Failed to start run");
     } finally {
       setLoading(false);
     }
@@ -336,12 +351,16 @@ export function DetectWizard() {
             </h1>
             <span
               className={`rounded-full border px-2.5 py-0.5 text-[12px] font-medium ${
-                client.mode === "mock"
+                AI_MAINTENANCE || client.mode === "mock"
                   ? "border-absent text-absent"
                   : "border-cite text-cite"
               }`}
             >
-              {client.mode === "mock" ? t("mockBadge") : t("liveBadge")}
+              {AI_MAINTENANCE
+                ? t("maintenanceBadge")
+                : client.mode === "mock"
+                  ? t("mockBadge")
+                  : t("liveBadge")}
             </span>
           </div>
           <p className="mt-2 max-w-[42em] text-[15.5px] text-slate">
@@ -357,6 +376,9 @@ export function DetectWizard() {
             }}
           />
         </div>
+
+        {AI_MAINTENANCE && <MaintenanceBanner />}
+        <MaintenanceDialog open={maintenanceOpen} onClose={closeMaintenance} />
 
         {/* Global Error Banner */}
         {errorMsg && (

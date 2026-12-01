@@ -275,7 +275,7 @@ export function ProjectFormStep({
         </div>
 
         <div className="flex flex-wrap items-center justify-end gap-3 border-t border-rule pt-5">
-          <button type="submit" disabled={loading} className="btn">
+          <button type="submit" disabled={loading} aria-busy={loading} className="btn">
             {loading ? t("submitting") : t("submit")}
           </button>
         </div>
