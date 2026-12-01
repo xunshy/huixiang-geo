@@ -1,4 +1,4 @@
-:HL["/huixiang-geo/_next/static/chunks/19o-tn1ss8s3b.css","style"]
+:HL["/huixiang-geo/_next/static/chunks/28xmren-2p6s7.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"/_not-found","h":96,"c":"$Q2"}]]
-0:{"b":"oQrIdWcY1l0VH3Kri_g0b","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"GKVG9H6ZRfNS244JF-blN","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
