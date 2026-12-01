@@ -34,6 +34,16 @@ export function I18nProvider({
   const [locale, setLocaleState] = useState<Locale | undefined>(undefined);
 
   useEffect(() => {
+    // Keep the initial page usable on networks where Google Fonts is unavailable.
+    const stylesheet = document.createElement("link");
+    stylesheet.rel = "stylesheet";
+    stylesheet.href =
+      "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap";
+    document.head.append(stylesheet);
+    return () => stylesheet.remove();
+  }, []);
+
+  useEffect(() => {
     if (process.env.NEXT_PUBLIC_PAGES_EXPORT !== "1") return;
     const cookie = document.cookie
       .split("; ")
