@@ -1,0 +1,29 @@
+1:"$Sreact.fragment"
+4:"/huixiang-geo/_next/static/chunks/3qfy96eoyh-ek.js"
+5:"/huixiang-geo/_next/static/chunks/0rxc12_6lbd10.js"
+6:"/huixiang-geo/_next/static/chunks/3z0za43o32q49.js"
+7:I[2971,["$4","$5","$6"],"Header"]
+8:I[32177,["$4","$5","$6"],"Hero"]
+9:I[79862,["$4","$5","$6"],"DetectPreview"]
+a:I[9814,["$4","$5","$6"],"ReportPreview"]
+b:I[22761,["$4","$5","$6"],"PlanPreview"]
+c:I[48263,["$4","$5","$6"],"ServicePlans"]
+d:I[13642,["$4","$5","$6"],"Footer"]
+e:I[97367,["$4","$5"],"OutletBoundary"]
+f:"$Sreact.suspense"
+11:"ViewportBoundary"
+12:I[97367,["$4","$5"],"$11"]
+14:"MetadataBoundary"
+15:I[97367,["$4","$5"],"$14"]
+17:I[68027,["$4","$5"],"default",1]
+:HL["/huixiang-geo/_next/static/chunks/3_jy4me2tq2bw.css","style"]
+3:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":[[["$","$L7",null,{}],["$","main",null,{"children":[["$","$L8",null,{}],["$","$L9",null,{}],["$","$La",null,{}],["$","$Lb",null,{}],["$","$Lc",null,{}]]}],["$","$Ld",null,{}]],[["$","script","script-0",{"src":"/huixiang-geo/_next/static/chunks/3z0za43o32q49.js","async":true,"nonce":"$undefined"}]],["$","$Le",null,{"children":["$","$f",null,{"name":"Next.MetadataOutlet","children":"$@10"}]}]]}],"p":false,"v":null}}]]
+0:{"P":null,"c":["",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/huixiang-geo/_next/static/chunks/3_jy4me2tq2bw.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/huixiang-geo/_next/static/chunks/3qfy96eoyh-ek.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/huixiang-geo/_next/static/chunks/0rxc12_6lbd10.js","async":true,"nonce":"$undefined"}]],"$L2"]}],"p":false,"v":null},"c":"$Q3"},"h":{"r":["$","$1","h",{"children":[null,["$","$L12",null,{"children":"$L13"}],["$","$L15",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$f",null,{"name":"Next.Metadata","children":"$L16"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$17",[["$","link","0",{"rel":"stylesheet","href":"/huixiang-geo/_next/static/chunks/3_jy4me2tq2bw.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"EKN8XtOmkYmOuQQLQGUZz"}
+18:I[26615,["$4","$5"],"I18nProvider"]
+19:I[39756,["$4","$5"],"default"]
+1a:I[37457,["$4","$5"],"default"]
+2:["$","html",null,{"lang":"zh-CN","children":["$","body",null,{"children":["$","$L18",null,{"initialLocale":"zh","children":["$","$L19",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L1a",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]}]}]
+13:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+1b:I[27201,["$4","$5"],"IconMark"]
+10:null
+16:[["$","title","0",{"children":"回响 GEO · 品牌 AI 可见度定制服务"}],["$","meta","1",{"name":"description","content":"站在用户角度向 ChatGPT、DeepSeek、豆包、Kimi 等平台提问，量化品牌提及率与引用率，输出定制化 GEO 优化方案。"}],["$","link","2",{"rel":"icon","href":"/huixiang-geo/favicon.ico?favicon.117ezoe8m31dk.ico","sizes":"48x48","type":"image/x-icon"}],["$","$L1b","3",{}]]
