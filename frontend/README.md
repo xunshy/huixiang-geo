@@ -38,7 +38,7 @@ $env:NEXT_PUBLIC_PAGES_EXPORT = '1'
 npm run build
 ```
 
-构建结果位于 `out/`。将其中的内容和空的 `.nojekyll` 文件发布到 `gh-pages` 分支根目录。默认路径为 `/huixiang-geo`，部署到其他子路径时可设置 `NEXT_PUBLIC_PAGES_BASE_PATH`。
+构建结果位于 `out/`，包含 `.nojekyll` 文件。将目录内容发布到 `gh-pages` 分支根目录。默认路径为 `/huixiang-geo`，部署到其他子路径时可设置 `NEXT_PUBLIC_PAGES_BASE_PATH`。
 
 Pages 导出提供检测、报告和方案的示例流程。真实检测、PDF 导出和预约入库由 FastAPI 服务提供。Pages 构建会关闭 API 连接。
 
